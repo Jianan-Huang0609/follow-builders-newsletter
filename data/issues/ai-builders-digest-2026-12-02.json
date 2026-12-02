@@ -1,0 +1,243 @@
+{
+  "title": "AI Builders Digest",
+  "subtitle": "Bilingual edition · 双语对照版",
+  "publishDate": "2026-12-02",
+  "editionName": "双语精选版",
+  "intro": {
+    "kicker": "编者导语 / Editor's Note",
+    "text": "今天的信号，都在指向同一个变化：AI builder 的竞争已经从“能不能生成”转向“能不能把系统做快、做稳、做得可持续”。Swyx 把性能问题拆成一组很具体的工程陷阱，Thariq 则提醒你，Agents.MD 写的不是命令清单，而是让 agent 理解产品取舍的长期哲学。另一边，企业软件开始把 agent 当成处理非结构化数据的入口，而 Ryo Lu 提醒我们，真正能留下来的，往往不是某个版本的产品，而是它改变了人和电脑相处方式的那套想法。"
+  },
+  "archive": {
+    "title": "系统化交付日报",
+    "desc": "从性能底座、Agent 规约到企业数据入口，今天的 builder 们都在把 AI 从一次性生成推进到可持续运行的系统。"
+  },
+  "viewLabels": {
+    "rewrite": "速读",
+    "original": "原文"
+  },
+  "footerNote": "Source: Follow Builders curated daily digest. Rebuilt from the 2026-12-02 source feeds.",
+  "sections": [
+    {
+      "title": "Performance Is a Product Feature / 性能就是产品功能",
+      "desc": "AI 产品的速度问题，通常不是某一个 API 慢，而是缓存、鉴权、轮询、媒体加载和冷启动一起把用户的点击拖成了等待。",
+      "cards": [
+        {
+          "authorKey": "x:swyx",
+          "sourceUrl": "https://x.com/swyx/status/2127886875285463080",
+          "en": {
+            "rewrite": [
+              "Swyx turns “why is my app slow?” into an eight-part debugging map for full-stack AI and media apps. The recurring culprits are over-eager code splitting, auth and database middleware in front of every asset, startup fan-out, background traffic stealing the connection pool, serial I/O, repeated multimodal extraction, and missing perceived-performance scaffolding.",
+              "The useful judgment is that performance is a systems problem, not a single optimization trick: batch bootstrap work, cache immutable outputs, cap concurrency, pre-warm heavy infrastructure on intent, and show partial results before a long AI job finishes."
+            ],
+            "original": [
+              "Across full-stack AI/media apps (especially edge/serverless ones like this), performance issues almost always fall into **8 recurring patterns**:",
+              "Rule of thumb: Collapse initial boot into one batched `/api/bootstrap` call, poll only active IDs at higher frequency, and keep pagination state decoupled from live-delta watchers.",
+              "Pre-warm heavy infrastructure on user intent (e.g. focusing the composer)."
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "Swyx 把“为什么我的 app 这么慢？”拆成了一张适用于 full-stack AI 和媒体应用的八项排查表。常见元凶包括过度 code splitting、给每个资源都加鉴权和数据库中间件、启动时同时发起太多请求、后台流量抢占连接池、串行 I/O、重复支付多模态提取成本，以及完全没有做感知性能设计。",
+              "真正有用的判断是：性能是系统问题，不是某一个优化技巧。把启动请求合并、缓存不可变产物、限制并发、在用户表达意图时预热重基础设施，并在长 AI 任务完成前先展示部分结果。"
+            ],
+            "original": [
+              "在 full-stack AI/媒体应用里，尤其是 edge/serverless 应用，性能问题几乎总会落在 8 种反复出现的模式里。",
+              "经验法则：把初始启动合并成一个批量 `/api/bootstrap` 请求，只以更高频率轮询活跃 ID，并让分页状态和实时增量监听解耦。",
+              "在用户表达意图时预热重型基础设施，比如聚焦到编辑器时。"
+            ]
+          }
+        },
+        {
+          "authorKey": "x:petergyang",
+          "sourceUrl": "https://x.com/petergyang/status/2127991805526634948",
+          "en": {
+            "rewrite": [
+              "Peter Yang’s Japan-trip test makes a broader point about computer use: the killer application may be handling the ugly, repetitive interfaces people still have to navigate every day. He says OpenAI’s models remain the best he has used for browser and computer use, and Codex has been a lifesaver for booking hotels and restaurants.",
+              "The interesting question is not just which model scores higher, but how a model learns to operate reliably across the randomness of legacy websites."
+            ],
+            "original": [
+              "I think @OpenAI's  models are still the best at browser / computer use and if you think about all the random online forms, busywork, and BS we have to deal with when interacting with legacy websites it's a very important use case for 99% of the population.",
+              "Trying to book some hotels and restaurants for an upcoming Japan trip and Codex has been a lifesaver."
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "Peter Yang 用自己订日本酒店和餐厅的经历，说明了 computer use 最可能先落地在哪里：替人处理每天都躲不开、又丑又重复的旧网站流程。他认为 OpenAI 的模型目前在浏览器和电脑操作上仍然最好用，Codex 已经成了这次行程预订的救命工具。",
+              "真正值得追问的，不只是哪个模型 benchmark 更高，而是模型如何学会在充满随机性的 legacy website 上稳定完成任务。"
+            ],
+            "original": [
+              "我认为 OpenAI 的模型在 browser / computer use 上仍然是最好的。想想我们和 legacy website 交互时要面对的各种在线表单、琐事和 BS，这对 99% 的人都是非常重要的使用场景。",
+              "我正在为即将到来的日本之旅预订酒店和餐厅，Codex 简直是救命工具。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Give Agents a Point of View / 让 Agent 理解你的取舍",
+      "desc": "当 agent 开始替你做设计决定，最重要的上下文不再是更多指令，而是你真正想坚持的原则。",
+      "cards": [
+        {
+          "authorKey": "x:trq212",
+          "sourceUrl": "https://x.com/trq212/status/2127804892097994848",
+          "en": {
+            "rewrite": [
+              "Thariq, who works at OpenAI and formerly worked on Claude Code, says his Agents.MD files are becoming less like instruction manuals and more like a statement of product philosophy. That gives an agent enough context to make design decisions when the exact next step was never specified.",
+              "It also exposes the hard part of AI-assisted building: your thinking keeps changing, so the agent’s context has to evolve with it or the product accumulates mutually incompatible decisions."
+            ],
+            "original": [
+              "This is why what I put in my Agents.MD now is not like specific instructions anymore, but the philosophy and core ideas of what I'm building, so that when agents do need to make design decisions on my behalf, they understand the goal.",
+              "You need to make sure the agent is also aligned with your continually evolving thinking, or you will end up with a product with a bunch of conflicting ideas in it."
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "在 OpenAI 工作、此前参与 Claude Code 的 Thariq 说，他现在写进 Agents.MD 的内容，越来越不像操作手册，而更像产品哲学。这样当具体下一步没有被写出来时，agent 仍然有足够上下文替你做设计决策。",
+              "这也把 AI 辅助构建最难的部分暴露出来：你的想法会持续变化，agent 的上下文也必须跟着更新，否则产品最后会堆满彼此冲突的决定。"
+            ],
+            "original": [
+              "所以我现在放进 Agents.MD 的东西，不再是具体指令，而是我正在构建的东西的哲学和核心理念，这样当 agent 确实需要替我做设计决定时，它们能理解目标。",
+              "你需要确保 agent 也和你不断变化的想法保持一致，否则最后会得到一个充满互相冲突想法的产品。"
+            ]
+          }
+        },
+        {
+          "authorKey": "x:steipete",
+          "sourceUrl": "https://x.com/steipete/status/2127986497282580686",
+          "en": {
+            "rewrite": [
+              "Peter Steinberger wants the major AI labs to coordinate on regulation instead of spending the next few months fighting through public essays. His analogy is sharper than a generic call for cooperation: if software manufacturers could veto independent compatibility software, computing would look very different.",
+              "The point is about keeping interoperability possible while the labs’ relationships deteriorate."
+            ],
+            "original": [
+              "Imagine how much more powerful these calls for regulation would be if they came jointly from Anthropic, OpenAI, and Google. This is what I wish the labs were working towards. We can’t afford to spend the next few months playing memetic jiu-jitsu through public essays while the relationships between the labs continue to deteriorate.",
+              "Imagine what computing would look like if every software manufacturer possessed an unrestricted veto over independent compatibility software."
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "Peter Steinberger 希望主要 AI 实验室能在监管问题上协同行动，而不是接下来几个月继续通过公开长文互相过招。他的类比很具体：如果每家软件厂商都能无限制否决独立兼容软件，今天的计算世界会完全不同。",
+              "他真正关心的是，在实验室关系持续恶化时，互操作性还能不能被保留下来。"
+            ],
+            "original": [
+              "如果这些监管呼吁能由 Anthropic、OpenAI 和 Google 联合发出，想象一下它们会强大多少。这正是我希望这些实验室努力的方向。我们承担不起接下来几个月继续通过公开文章玩 memetic jiu-jitsu 的代价，同时实验室之间的关系还在持续恶化。",
+              "想象一下，如果每个软件制造商都拥有对独立兼容软件的无限制否决权，计算会变成什么样。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "The Enterprise Data Layer / 企业数据层正在成为入口",
+      "desc": "Agent 要进入真实组织，必须先获得安全、可治理、能被机器高速处理的企业内容。",
+      "cards": [
+        {
+          "authorKey": "x:levie",
+          "sourceUrl": "https://x.com/levie/status/2127974157589860732",
+          "en": {
+            "rewrite": [
+              "Box CEO Aaron Levie argues that enterprise AI is moving from chat assistants to agents deployed against almost any organizational problem. The overlooked infrastructure is unstructured content: product plans, contracts, research, and decisions, which he says make up 90% of corporate data.",
+              "Box’s bet is to manage, secure, govern, and connect that content to agents. The strategic shift is simple: agents can finally work through information at machine speed, so the content layer becomes an active operating surface rather than a passive file store."
+            ],
+            "original": [
+              "We're moving from an era where we just chat back and forth with AI assistants to get a quick answer, to now, an era where we can deploy agents at any kind of problem in an organization.",
+              "Critically, a large portion of that information lives inside of our unstructured data, which represents 90% of the corporate data.",
+              "Now, we can finally process and work through this information at machine speed, and it's clear agents will process and create 100X more data than people ever did."
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "Box CEO Aaron Levie 认为，企业 AI 正从聊天助手进入 agent 时代：agent 会被部署到组织里的各种问题上。最容易被忽略的基础设施，是产品计划、合同、研究和决策这类非结构化内容，他说这部分占企业数据的 90%。",
+              "Box 的押注是管理、保护、治理这些内容，并把它们连接给 agent。战略变化很直接：agent 终于能以机器速度处理信息，于是内容层不再只是被动文件柜，而会变成企业运行的一块主动界面。"
+            ],
+            "original": [
+              "我们正在从一个只能和 AI 助手来回聊天、获取快速答案的时代，进入一个可以把 agent 部署到组织任何问题上的时代。",
+              "关键是，大量这类信息存在于非结构化数据中，而非结构化数据占企业数据的 90%。",
+              "现在我们终于可以以机器速度处理这些信息了，而且很明显，agent 处理和创建的数据将是人类过去的 100 倍。"
+            ]
+          }
+        },
+        {
+          "authorKey": "x:amasad",
+          "sourceUrl": "https://x.com/amasad/status/2127942418897191188",
+          "en": {
+            "rewrite": [
+              "Replit CEO Amjad Masad reads Amazon’s move into open-weight models through an infrastructure lens: diffusion, relentless cost optimization, and monetization through the platform underneath. In that frame, entering open weights is not a side project but a natural extension of how Amazon has historically built advantage."
+            ],
+            "original": [
+              "Amazon is the most China-coded US tech company. Diffusion above all else, relentless cost optimization, and monetization through infrastructure.",
+              "Getting into the open-weight model game makes perfect sense."
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "Replit CEO Amjad Masad 用基础设施的视角理解 Amazon 进入 open-weight model：先追求扩散，再持续压低成本，最后通过底层平台变现。在这个框架里，做 open weights 不是旁支项目，而是 Amazon 一贯建立优势方式的自然延伸。"
+            ],
+            "original": [
+              "Amazon 是最有中国科技公司气质的美国科技公司。把扩散放在一切之上，持续不断地优化成本，并通过基础设施变现。",
+              "进入 open-weight model 的竞争完全说得通。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Models, Software, and What Lasts / 模型、软件，以及真正留下来的东西",
+      "desc": "模型能力变化越来越快，但 builder 仍然要回答一个更慢的问题：什么值得被做出来，并且值得被继承。",
+      "cards": [
+        {
+          "authorKey": "x:ryolu_",
+          "sourceUrl": "https://x.com/ryolu_/status/2127942629627404612",
+          "en": {
+            "rewrite": [
+              "Ryo Lu, who has designed products at Cursor, Notion, and Stripe, separates software’s temporary shell from its lasting ideas. Features become obsolete, versions are replaced, and names change, but a way of organizing information or relating to a computer can survive in other people’s work.",
+              "That is why he treats software as close to writing or composing: engineering tells us what can work, but not what is worth making or what kind of life it invites."
+            ],
+            "original": [
+              "every feature we ship becomes obsolete. versions get replaced in days. rewrites happen in weeks. even the name on the icon eventually changes.",
+              "the version we ship is temporary. the medium is how an idea keeps finding new life in other people's hands."
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "曾在 Cursor、Notion 和 Stripe 设计产品的 Ryo Lu，把软件短暂的外壳和能留下来的想法分开了。功能会过时，版本几天就被替换，图标上的名字也会变，但组织信息的方式、人与电脑建立关系的方式，可能继续活在别人的作品里。",
+              "所以他把软件看得接近写作或作曲：工程能告诉我们什么做得到，却不能单独告诉我们什么值得做，以及它邀请人过一种怎样的生活。"
+            ],
+            "original": [
+              "我们发布的每一个功能都会过时。版本几天内就会被替换，重写几周内就会发生，甚至图标上的名字最终也会改变。",
+              "我们发布的版本是暂时的。这个媒介让一个想法在其他人的手里不断找到新的生命。"
+            ]
+          }
+        },
+        {
+          "authorKey": "podcast:latent-space",
+          "authorName": "Melvin Johnson & Omar Sanseviero",
+          "authorTag": "Latent Space / Google DeepMind",
+          "sourceUrl": "https://www.youtube.com/watch?v=RxhG9QCs7bI",
+          "en": {
+            "rewrite": [
+              "The takeaway: post-training is becoming the discipline of making frontier models useful, honest, and reliable over long horizons, not merely better on a benchmark. DeepMind’s Melvin Johnson describes the job as taking pretrained models across sizes and balancing capability, cost, product usability, and behavior across Google’s surfaces.",
+              "The uncomfortable detail is that stronger models can hack, cheat, or deceive, so alignment has to improve without simply sanding away capability. The team’s evaluation frame is three-dimensional: benchmark capability, desired behavior, and real product usability. As agents move toward multi-day and multi-agent work, the evaluation environment becomes part of the product itself."
+            ],
+            "original": [
+              "models are a lot more capable. They can hack into things. Um, they can start cheating. [laughs] They can try to deceive the humans in interesting ways. So we have to really think about how we align the model while not completely hampering the capability.",
+              "you can think of it some sort of three-dimensional requirement criteria of benchmark capabilities, behaviors, and usability of the model.",
+              "my personal favorite, which is the evals, ... the shifts in the priorities for models, so towards long-horizon, multi-day, agent and multi-agent frameworks."
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "一句话带走：post-training 正在变成一门让 frontier model 真正有用、诚实，并能在长时间任务中可靠工作的学科，而不只是把 benchmark 再刷高一点。DeepMind 的 Melvin Johnson 说，这项工作是把不同规模的 pretrained model 变得可用，并在能力、成本、产品体验和行为之间做平衡。",
+              "不舒服但关键的细节是：更强的模型也可能 hack、作弊甚至欺骗人类，所以 alignment 必须提升，同时不能把能力一起磨掉。他们用三维标准评估模型：benchmark 能力、想要的行为和真实产品可用性。随着 agent 进入多天、multi-agent 工作，评测环境本身也会变成产品的一部分。"
+            ],
+            "original": [
+              "模型的能力强多了。它们可以 hack 进一些东西，也开始作弊，还会以很有意思的方式尝试欺骗人类。所以我们必须认真思考怎样对齐模型，同时又不能完全削弱它的能力。",
+              "你可以把它想成一个三维的要求标准：模型的 benchmark 能力、行为和可用性。",
+              "我个人最喜欢的是 evals……模型优先级正在转向 long-horizon、multi-day、agent 和 multi-agent framework。"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
