@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Builders Digest · 2026-12-17</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Noto+Serif+SC:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --paper: #f6f3ed;
+    --accent: #c0392b;
+    --accent-light: #e8d5c4;
+    --border: #d4cdc0;
+    --muted: #7a7265;
+    --tag-bg: #e8e2d6;
+    --en-bg: #ffffff;
+    --cn-bg: #faf7f2;
+    --shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.7;
+  }
+
+  .masthead, .intro, .section-header, .feed, footer {
+    max-width: 980px;
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .masthead { padding-top: 48px; }
+  .masthead-rule { border: none; border-top: 3px solid var(--ink); margin: 0 0 12px; }
+  .masthead-inner { display: flex; justify-content: center; gap: 16px; align-items: baseline; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+  .masthead-title { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 700; letter-spacing: -0.4px; }
+  .masthead-subtitle { margin-top: 8px; padding-bottom: 10px; color: var(--muted); font-size: 13px; text-align: center; }
+
+  .edition-strip {
+    position: relative;
+    margin-top: 8px;
+    min-height: 46px;
+    padding: 10px 132px 12px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.34);
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.2px;
+    text-align: center;
+  }
+
+  .edition-strip .edition-sep { margin: 0 8px; color: #b8ae9f; }
+  .edition-strip-text { display: block; }
+  .edition-return-link { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; padding: 6px 10px; border: 1px dashed rgba(192, 57, 43, 0.55); border-radius: 999px; color: var(--accent); text-decoration: none; font-size: 12px; line-height: 1; letter-spacing: 0.06em; background: rgba(255, 255, 255, 0.45); transition: background 160ms ease, border-color 160ms ease, transform 160ms ease; }
+  .edition-return-link:hover, .edition-return-link:focus-visible { background: rgba(255, 255, 255, 0.82); border-color: var(--accent); transform: translateY(-50%) translateX(-1px); }
+  .edition-return-link:focus-visible { outline: none; }
+  .intro { padding-top: 22px; }
+  .intro-inner { max-width: 920px; margin: 0 auto; padding: 0 0 0 18px; border-left: 3px solid #d9cdbc; }
+  .intro-kicker { margin: 0 0 8px; color: var(--accent); font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; }
+  .intro p { margin: 0; max-width: none; color: var(--muted); font-size: clamp(15px, 1.6vw, 16px); line-height: 1.9; text-wrap: pretty; font-family: 'Noto Serif SC', serif; overflow-wrap: anywhere; }
+
+  .section-header { margin-top: 40px; }
+  .section-label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); margin-bottom: 4px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 24px; margin: 0 0 6px; }
+  .section-desc { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+
+  .feed { display: flex; flex-direction: column; gap: 20px; }
+  .card { background: var(--en-bg); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); }
+  .card-header { display: flex; align-items: center; gap: 12px; padding: 16px 20px 12px; border-bottom: 1px solid #eee7dd; flex-wrap: wrap; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--accent-light); color: var(--accent); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-weight: 700; flex-shrink: 0; overflow: hidden; }
+  .avatar img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .avatar-fallback { display: none; align-items: center; justify-content: center; width: 100%; height: 100%; }
+  .avatar.is-fallback img { display: none; }
+  .avatar.is-fallback .avatar-fallback { display: flex; }
+
+  .author-info { flex: 1; min-width: 160px; }
+  .author-name { font-weight: 600; font-size: 15px; }
+  .author-name-row { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .author-handle { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); }
+  .author-tag { font-family: 'IBM Plex Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; background: var(--tag-bg); color: var(--muted); padding: 4px 8px; border-radius: 999px; }
+  .author-tag.is-inline { padding: 3px 8px; }
+
+  .card-controls { margin-left: auto; display: inline-flex; gap: 8px; }
+  .view-toggle { border: 1px solid var(--border); background: transparent; color: var(--muted); padding: 6px 10px; border-radius: 999px; font-size: 12px; line-height: 1; cursor: pointer; font-family: 'IBM Plex Mono', monospace; transition: all 160ms ease; }
+  .view-toggle.is-active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .card-body { display: grid; grid-template-columns: 1fr 1fr; }
+  .lang-col { padding: 18px 20px 22px; }
+  .lang-col.cn { background: var(--cn-bg); border-right: 1px solid #f0ece4; font-family: 'Noto Serif SC', serif; }
+  .lang-col.en { background: var(--en-bg); }
+  .lang-label { margin-bottom: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); }
+  .content-shell { position: relative; transition: height 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .content-variant { position: absolute; inset: 0; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(4px); transition: opacity 180ms ease, transform 180ms ease, visibility 0s linear 180ms; will-change: opacity, transform; }
+  .content-variant.is-active { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 200ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s; }
+  .content-variant p, .content-variant li { margin: 0 0 12px; font-size: 14px; }
+  .content-variant ol { margin: 0 0 12px 20px; padding: 0; }
+  .inline-code { display: inline-block; font-family: 'IBM Plex Mono', monospace; background: #f4efe7; padding: 3px 6px; border-radius: 6px; margin-bottom: 8px; }
+
+  .card-footer { padding: 12px 20px 16px; border-top: 1px solid #eee7dd; background: #fcfaf6; }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; }
+.card-footer a { color: var(--accent); text-decoration: none; font-size: 14px; }
+.eureka-btn { border: 1px dashed var(--accent); background: transparent; color: var(--accent); padding: 5px 12px; border-radius: 999px; font-size: 12px; cursor: pointer; font-family: 'IBM Plex Mono', monospace; transition: all 160ms ease; opacity: 0.55; }
+.eureka-btn:hover { background: var(--accent); color: #fff; opacity: 1; border-style: solid; }
+.eureka-btn:active { transform: scale(0.96); }
+.eureka-toast { position: fixed; bottom: 32px; right: 32px; background: #1a1a1a; color: #fff; padding: 12px 20px; border-radius: 10px; font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.18); z-index: 9999; opacity: 0; transform: translateY(12px); transition: opacity 240ms ease, transform 240ms ease; pointer-events: none; }
+.eureka-toast.show { opacity: 1; transform: translateY(0); }
+  footer { padding-top: 24px; padding-bottom: 48px; color: var(--muted); font-size: 13px; }
+
+  @media (max-width: 680px) {
+    .masthead-inner { align-items: center; }
+    .edition-strip { padding-right: 12px; padding-left: 12px; }
+    .edition-strip-text { padding-right: 0; }
+    .edition-return-link { position: static; transform: none; margin-top: 8px; font-size: 11px; }
+    .card-controls { margin-left: 0; }
+    .card-body { grid-template-columns: 1fr; }
+    .lang-col.cn { border-right: none; border-bottom: 1px solid #f0ece4; }
+    .edition-strip .edition-sep { margin: 0 5px; }
+    .intro-inner { padding-left: 14px; }
+    .intro p { line-height: 1.84; }
+  }
+</style>
+</head>
+<body data-publish-date="2026-12-17" data-issue-number="179" data-edition-name="双语精选版" data-view-label-rewrite="速读" data-view-label-original="原文" data-author-identities-path="/Users/jianan/.follow-builders/assets/author-identities.json" data-avatar-manifest-path="/Users/jianan/.follow-builders/assets/avatar-manifest.json">
+  <header class="masthead">
+    <hr class="masthead-rule">
+    <div class="masthead-inner">
+      <div class="masthead-title">AI Builders Digest</div>
+    </div>
+    <div class="masthead-subtitle">Bilingual edition · 双语对照版</div>
+    <div class="edition-strip">
+      <span class="edition-strip-text" id="edition-strip-text">第 179 期｜2026-12-17｜双语精选版｜8 条精选｜8 位作者｜4 个主题</span>
+      <a class="edition-return-link" href="../index.html">返回目录</a>
+    </div>
+  </header>
+
+  <section class="intro" data-kicker="编者导语 / Editor&#39;s Note" data-text="今天的主线不是模型又多了一个百分点，而是 AI 正在改变人们决定「现在做什么」的方式：有人把 agent 当成新的创作搭档，有人开始把未来模型的能力计入今天的排期，也有人把它直接装进企业工作流。更值得留意的是，真正有分量的变化都没有停在 demo 层：从 Gemini agent 的默认入口、Notebook 的沉浸式音频，到 Replit 和 Cline 的合流，工具正在变成新的工作环境。">
+    <div class="intro-inner">
+      <div class="intro-kicker">编者导语 / Editor&#39;s Note</div>
+      <p class="intro-copy">今天的主线不是模型又多了一个百分点，而是 AI 正在改变人们决定「现在做什么」的方式：有人把 agent 当成新的创作搭档，有人开始把未来模型的能力计入今天的排期，也有人把它直接装进企业工作流。更值得留意的是，真正有分量的变化都没有停在 demo 层：从 Gemini agent 的默认入口、Notebook 的沉浸式音频，到 Replit 和 Cline 的合流，工具正在变成新的工作环境。</p>
+    </div>
+  </section>
+
+  <section class="section-header">
+    <div class="section-label">Theme 01</div>
+    <h2 class="section-title">Agents Become Creative Partners / Agent 成为创作搭档</h2>
+    <p class="section-desc">最有意思的 agent 不是替人把创造力流水线化，而是让更多原本做不到的创作过程变得可尝试。</p>
+  </section>
+  <section class="feed">
+    <article class="card" data-author-key="x:trq212" data-author-name="Thariq" data-author-tag="" data-author-handle="@trq212" data-author-avatar="../assets/avatars/x-trq212.jpg">
+      <div class="card-header">
+        <div class="avatar"><img src="../assets/avatars/x-trq212.jpg" alt="Thariq avatar"><span class="avatar-fallback">T</span></div>
+        <div class="author-info">
+          <div class="author-name-row">
+            <div class="author-name">Thariq</div>
+            <div class="author-tag is-inline"></div>
+          </div>
+          <div class="author-handle">@trq212</div>
+        </div>
+        <div class="card-controls">
+          <button class="view-toggle is-active" type="button" data-view-target="rewrite">速读</button>
+          <button class="view-toggle" type="button" data-view-target="original">原文</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="lang-col cn">
+          <div class="lang-label">中文</div>
+          <div class="content-shell">
+            <div class="content-variant is-active" data-view="rewrite">
+              <p>Thariq Shihipar 做了一个很重要的区分：agent 不该把创造力从流程里自动化掉，而应该让全新的创作流程成为可能。现在已经能看到雏形：主播、音乐、2D 艺术、动画和视频创作者，把自己的草图、素材、PSD、片段和节拍带进来，让 agent 在他们已有的工具之间协作。</p>
+              <p>这件事之所以重要，是因为它划开了「生成式垃圾」和作者参与之间的边界。真正有价值的工作流不是「写个 prompt 然后接受结果」，而是人先带着观点进场，再让 agent 帮你更快地探索、修改和完成。</p>
+            </div>
+            <div class="content-variant" data-view="original">
+              <p>agent 的目标不该是把创造力自动化，而是让全新的创作流程成为可能。
+
+              这从 Twitch 主播开始出现，但不只是游戏。音乐、2D 艺术、动画、视频都可以做和编辑。
+
+              不一定要变成 slop：带上自己的草图、动作捕捉素材、PSD、视频片段、beats，在它们上面继续创作。你可以使用自己的工具，agent 会和它们一起工作。
+
+              Codex 会让人们更快、更好地创作真正原创的艺术。</p>
+            </div>
+          </div>
+        </div>
+        <div class="lang-col en">
+          <div class="lang-label">English</div>
+          <div class="content-shell">
+            <div class="content-variant is-active" data-view="rewrite">
+              <p>Thariq Shihipar makes an important distinction: agents should not automate creativity out of the process; they should make entirely new creative processes possible. The early examples are streamers, music, 2D art, animation, and video, where people bring their own sketches, footage, PSDs, clips, and beats, then let an agent work across the tools they already use.</p>
+              <p>That framing matters because it draws a line between generative slop and assisted authorship. The valuable workflow is not &#39;prompt and accept&#39;; it is bringing a point of view and using an agent to explore, edit, and finish faster.</p>
+            </div>
+            <div class="content-variant" data-view="original">
+              <p>the goal of agents shouldn&#39;t be to automate creativity, but to enable entirely new creative processes
+
+              you can see this starting with the twitch streamers, but it&#39;s not just games. you can also make and edit music, 2d art, animation, videos, etc
+
+              it doesn&#39;t have to be slop, bring your own sketches, mocap footage, psd files, video clips, beats, and build on them, you can use your own tools and the agents will work with them
+
+              codex will enable people to make truly original art faster and better</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="https://x.com/trq212/status/2133367730829152601" target="_blank" rel="noopener noreferrer">原始链接 / Source →</a>
+        <button class="eureka-btn" type="button" title="Save to Eurekas" data-title="Thariq" data-url="https://x.com/trq212/status/2133367730829152601" data-author="Thariq">💡 Eureka</button>
+      </div>
+    </article>
+
+    <article class="card" data-author-key="x:sama" data-author-name="Sam Altman" data-author-tag="" data-author-handle="@sama" data-author-avatar="../assets/avatars/x-sama.jpg">
+      <div class="card-header">
+        <div class="avatar"><img src="../assets/avatars/x-sama.jpg" alt="Sam Altman avatar"><span class="avatar-fallback">SA</span></div>
+        <div class="author-info">
+          <div class="author-name-row">
+            <div class="author-name">Sam Altman</div>
+            <div class="author-tag is-inline"></div>
+          </div>
+          <div class="author-handle">@sama</div>
+        </div>
+        <div class="card-controls">
+          <button class="view-toggle is-active" type="button" data-view-target="rewrite">速读</button>
+          <button class="view-toggle" type="button" data-view-target="original">原文</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="lang-col cn">
+          <div class="lang-label">中文</div>
+          <div class="content-shell">
+            <div class="content-variant is-active" data-view="rewrite">
+              <p>Sam Altman 用 Astra 6.3 把一段 140 字符的 prompt 变成了一辆迷你飞行汽车，算是对「人类早就被承诺会有飞行汽车」的一个俏皮回应。重点不只是这辆车，而是新的交互方式：一句短描述现在可以开始变成一个实体物品，前提是你愿意买零件、电机，再花时间把它装出来。</p>
+            </div>
+            <div class="content-variant" data-view="original">
+              <p>我们曾被承诺会有飞行汽车，所以我们用 Astra 6.3 做了一辆迷你飞行汽车，只需要一段 140 字符的 prompt。</p>
+            </div>
+          </div>
+        </div>
+        <div class="lang-col en">
+          <div class="lang-label">English</div>
+          <div class="content-shell">
+            <div class="content-variant is-active" data-view="rewrite">
+              <p>Sam Altman uses Astra 6.3 to turn a 140-character prompt into a mini flying car, a deliberately playful answer to the old promise of flying cars. The point is less the vehicle itself than the new interface: a short description can now become a physical object, provided you are willing to buy the parts, motors, and spend time assembling it.</p>
+            </div>
+            <div class="content-variant" data-view="original">
+              <p>We were promised flying cars, so we made 6.3 astra which can make you a mini flying car from a 140 character prompt.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="https://x.com/sama/status/2133338112294302061" target="_blank" rel="noopener noreferrer">原始链接 / Source →</a>
+        <button class="eureka-btn" type="button" title="Save to Eurekas" data-title="Sam Altman" data-url="https://x.com/sama/status/2133338112294302061" data-author="Sam Altman">💡 Eureka</button>
+      </div>
+    </article>
+  </section>
+
+  <section class="section-header">
+    <div class="section-label">Theme 02</div>
+    <h2 class="section-title">The Cost of Waiting for Better Models / 等更强模型的代价</h2>
+    <p class="section-desc">模型进步不仅提高效率，也会改变团队对工程优先级的判断，甚至制造一种新的技术债。</p>
+  </section>
+  <section class="feed">
+    <article class="card" data-author-key="x:bcherny" data-author-name="" data-author-tag="" data-author-handle="" data-author-avatar="">
+      <div class="card-header">
+        <div class="avatar is-fallback"><img src="" alt="Author avatar"><span class="avatar-fallback"></span></div>
+        <div class="author-info">
+          <div class="author-name-row">
+            <div class="author-name"></div>
+            <div class="author-tag is-inline"></div>
+          </div>
+          <div class="author-handle"></div>
+        </div>
+        <div class="card-controls">
+          <button class="view-toggle is-active" type="button" data-view-target="rewrite">速读</button>
+          <button class="view-toggle" type="button" data-view-target="original">原文</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="lang-col cn">
+          <div class="lang-label">中文</div>
+          <div class="content-shell">
+            <div class="content-variant is-active" data-view="rewrite">
+              <p>Boris Cherny 描述了一种新的组织性拖延：团队会把工作往后推，因为一两个月后更强的模型也许能更好地完成它。他把这叫作「Tech Credit」：和技术债相反，不是现在做、未来还，而是先不做，赌未来的工具能把成本打下来。</p>
+              <p>不舒服的地方在于，这种判断有时确实是理性的。当产品积压很大时，今天上线一个有用功能，往往比慢慢啃一个未来模型很快就能解决的问题更有价值。但它也可能变成习惯性逃避：工程师越来越不愿意做那些模型还不能相对自主完成的工作。</p>
+            </div>
+            <div class="content-variant" data-view="original">
+              <p>随着模型越来越聪明，我注意到一个新现象：团队会把工作推迟到未来，因为更新的模型可能更容易完成它。他们不在今天做一个功能，而是推迟一两个月，等更强的模型更好、更快地完成。
+
+              这是进步加速的副作用，也是工具能力增强后，人类时间机会成本上升的结果。因为产品积压很大，花一小时把某个东西交付出去，通常比花一小时慢慢推进一个未来模型能快速解决的问题更有价值。
+
+              不那么宽容的解释是，我们这些工程师变懒了，期待模型做更多事情，也越来越不愿意做模型还不能相对自主完成的工作。
+
+              我把这个现象叫作 Tech Credit，因为它有点像技术债的反面（现在做，之后付出代价）。</p>
+            </div>
+          </div>
+        </div>
+        <div class="lang-col en">
+          <div class="lang-label">English</div>
+          <div class="content-shell">
+            <div class="content-variant is-active" data-view="rewrite">
+              <p>Boris Cherny describes a new form of organizational drag: teams defer work because a stronger model may handle it better in a month or two. He calls it &#39;Tech Credit,&#39; the opposite of tech debt: instead of doing work now and paying later, you postpone work and hope future tools make it cheap.</p>
+              <p>The uncomfortable part is that this can be rational. When product overhang is large, shipping a useful feature today may create more value than slowly pushing on a problem a future model can solve quickly. But the same logic can also become learned helplessness: engineers grow allergic to work that models cannot yet do autonomously.</p>
+            </div>
+            <div class="content-variant" data-view="original">
+              <p>As models have gotten smarter, a new thing I have noticed is people on the team deferring work to the future, when newer models will be able to do the work more easily. Instead of building a feature today, they might punt it to a month or two from now when a more capable model will be able to build the feature better and faster.
+
+              This is a side effect of accelerating progress, and of the growing opportunity cost of human time as our tools become more capable. Because product overhang is large, an hour of engineering time shipping something is often more valuable than an hour spent making slow progress on a problem that a future model will be able to make quick work of.
+
+              A less generous interpretation is that we (engineers) are becoming lazier, expect models to do more, and are growing increasingly allergic to work that the model cannot do fairly autonomously.
+
+              I’ve been calling this phenomenon Tech Credit, since it’s kind of the opposite of tech debt (doing work now and paying the cost later).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="https://x.com/bcherny/status/2133385146942529738" target="_blank" rel="noopener noreferrer">原始链接 / Source →</a>
+        <button class="eureka-btn" type="button" title="Save to Eurekas" data-title="" data-url="https://x.com/bcherny/status/2133385146942529738" data-author="">💡 Eureka</button>
+      </div>
+    </article>
+
+    <article class="card" data-author-key="x:petergyang" data-author-name="" data-author-tag="" data-author-handle="" data-author-avatar="">
+      <div class="card-header">
+        <div class="avatar is-fallback"><img src="" alt="Author avatar"><span class="avatar-fallback"></span></div>
+        <div class="author-info">
+          <div class="author-name-row">
+            <div class="author-name"></div>
+            <div class="author-tag is-inline"></div>
+          </div>
+          <div class="author-handle"></div>
+        </div>
+        <div class="card-controls">
+          <button class="view-toggle is-active" type="button" data-view-target="rewrite">速读</button>
+          <button class="view-toggle" type="button" data-view-target="original">原文</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="lang-col cn">
+          <div class="lang-label">中文</div>
+          <div class="content-shell">
+            <div class="content-variant is-active" data-view="rewrite">
+              <p>Peter Yang 预计，今年假期还会出现一轮「Claude Code moment」。他的观察很简单：去年假期，人们突然意识到 Claude Code 有多好用，采用率随之猛增；今年 OpenAI、Anthropic、Google，可能还有 Meta，都在争取制造下一个能让用户改变默认工作流的产品时刻。</p>
+            </div>
+            <div class="content-variant" data-view="original">
+              <p>去年假期出现了 Claude Code moment，人们意识到它有多棒，采用率大幅上升。
+
+              我觉得今年所有实验室——OpenAI、Anthropic、Google，也许还有 Meta？——都在争取出现类似的时刻。
+
+              所以我不认为产品发布会很快放慢。</p>
+            </div>
+          </div>
+        </div>
+        <div class="lang-col en">
+          <div class="lang-label">English</div>
+          <div class="content-shell">
+            <div class="content-variant is-active" data-view="rewrite">
+              <p>Peter Yang expects another wave of &#39;Claude Code moments&#39; during this holiday break. His observation is simple: after last year&#39;s sudden adoption spike, OpenAI, Anthropic, Google, and perhaps Meta are all racing to create the next product moment that makes people switch their default workflow.</p>
+            </div>
+            <div class="content-variant" data-view="original">
+              <p>Last year during holiday break we had a Claude Code moment where people realized how great it was and adoption massively took off. 
+
+              This year I think all the labs - OpenAI, Anthropic, Google, and maybe Meta? - are racing to have a similar moment.
+
+              So I don&#39;t think the shipping is slowly down anytime soon.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="https://x.com/petergyang/status/2133382542690857284" target="_blank" rel="noopener noreferrer">原始链接 / Source →</a>
+        <button class="eureka-btn" type="button" title="Save to Eurekas" data-title="" data-url="https://x.com/petergyang/status/2133382542690857284" data-author="">💡 Eureka</button>
+      </div>
+    </article>
+  </section>
+
+  <section class="section-header">
+    <div class="section-label">Theme 03</div>
+    <h2 class="section-title">AI Moves Into the Workbench / AI 进入工作台</h2>
+    <p class="section-desc">今天的产品更新有一个共同点：AI 不再只是聊天窗口里的能力，而是直接嵌入团队、文档和企业软件。</p>
+  </section>
+  <section class="feed">
+    <article class="card" data-author-key="x:joshwoodward" data-author-name="" data-author-tag="" data-author-handle="" data-author-avatar="">
+      <div class="card-header">
+        <div class="avatar is-fallback"><img src="" alt="Author avatar"><span class="avatar-fallback"></span></div>
+        <div class="author-info">
+          <div class="author-name-row">
+            <div class="author-name"></div>
+            <div class="author-tag is-inline"></div>
+          </div>
+          <div class="author-handle"></div>
+        </div>
+        <div class="card-controls">
+          <button class="view-toggle is-active" type="button" data-view-target="rewrite">速读</button>
+          <button class="view-toggle" type="button" data-view-target="original">原文</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="lang-col cn">
+          <div class="lang-label">中文</div>
+          <div class="content-shell">
+            <div class="content-variant is-active" data-view="rewrite">
+              <p>Google 的 Josh Woodward 宣布 Notebook 推出 Immersive Audio Overviews：原来的 podcast 形式现在可以加入音乐、音效，还能设置最多 10 位、拥有不同角色的主持人。这看似只是格式升级，却说明文档正在从静态摘要变成可以直接消费的成品媒体，并且已经在移动端和 Web 端铺开。</p>
+            </div>
+            <div class="content-variant" data-view="original">
+              <p>🎉 Notebook 的 Immersive Audio Overviews 现在开始推送：
+
+              这是我们原有 podcast 形式迄今最大的一次升级：
+
+              - 加入音乐和音效
+              - 最多加入 10 位主持人
+              - 定义他们的角色（联合主持、主持人+嘉宾等）
+
+              现在 Pro 和 Ultra 用户可以在移动端和 Web 端使用，Free 用户将在未来几周陆续获得。
+
+              试试看，告诉我们你的想法！</p>
+            </div>
+          </div>
+        </div>
+        <div class="lang-col en">
+          <div class="lang-label">English</div>
+          <div class="content-shell">
+            <div class="content-variant is-active" data-view="rewrite">
+              <p>Google&#39;s Josh Woodward announces Immersive Audio Overviews for Notebook: the familiar podcast format now supports music, sound effects, and up to ten hosts with defined roles. It is rolling out across mobile and web, a small but revealing step toward turning documents into produced media rather than static summaries.</p>
+            </div>
+            <div class="content-variant" data-view="original">
+              <p>🎉 Now rolling out: Immersive Audio Overviews in Notebook
+
+              Our biggest upgrade yet to our original podcast format:
+
+              - add music and sound effects
+              - add up to 10 hosts
+              - define their roles (co-anchors, host+guest, etc)
+
+              This is now available to Pro and Ultra users on mobile &amp; web and rolling out to Free users over the coming weeks. 
+
+              Try it out and let us know what you think!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="https://x.com/joshwoodward/status/2133262953063534669" target="_blank" rel="noopener noreferrer">原始链接 / Source →</a>
+        <button class="eureka-btn" type="button" title="Save to Eurekas" data-title="" data-url="https://x.com/joshwoodward/status/2133262953063534669" data-author="">💡 Eureka</button>
+      </div>
+    </article>
+
+    <article class="card" data-author-key="x:claudeai" data-author-name="Claude" data-author-tag="" data-author-handle="@claudeai" data-author-avatar="../assets/avatars/x-claudeai.jpg">
+      <div class="card-header">
+        <div class="avatar"><img src="../assets/avatars/x-claudeai.jpg" alt="Claude avatar"><span class="avatar-fallback">C</span></div>
+        <div class="author-info">
+          <div class="author-name-row">
+            <div class="author-name">Claude</div>
+            <div class="author-tag is-inline"></div>
+          </div>
+          <div class="author-handle">@claudeai</div>
+        </div>
+        <div class="card-controls">
+          <button class="view-toggle is-active" type="button" data-view-target="rewrite">速读</button>
+          <button class="view-toggle" type="button" data-view-target="original">原文</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="lang-col cn">
+          <div class="lang-label">中文</div>
+          <div class="content-shell">
+            <div class="content-variant is-active" data-view="rewrite">
+              <p>Claude for Outlook 现在对所有付费套餐正式开放，和 Claude for Excel、PowerPoint、Word 组成了一套办公入口。Anthropic 还给 Word 加了 redlining 能力，让 PowerPoint 做 deck 更快，说明竞争正在从独立助手转向嵌入人们每天已经在使用的软件。</p>
+            </div>
+            <div class="content-variant" data-view="original">
+              <p>Claude for Outlook 现在正式开放，加入 Claude for Excel、PowerPoint 和 Word，所有付费套餐都可使用。
+
+              我们还为 Word 增加了新的 redlining 能力，并让 PowerPoint 制作 deck 更快。
+
+              了解更多：https://t.co/999PMASk8V https://t.co/ImLAd00tmA</p>
+            </div>
+          </div>
+        </div>
+        <div class="lang-col en">
+          <div class="lang-label">English</div>
+          <div class="content-shell">
+            <div class="content-variant is-active" data-view="rewrite">
+              <p>Claude for Outlook is now generally available on all paid plans, joining Claude for Excel, PowerPoint, and Word. Anthropic is also adding Word redlining and faster PowerPoint deck building, a sign that the competition is moving from standalone assistants toward AI embedded in the software people already use every day.</p>
+            </div>
+            <div class="content-variant" data-view="original">
+              <p>Claude for Outlook is now generally available, joining Claude for Excel, PowerPoint, and Word on all paid plans.
+
+              We&#39;ve also added new redlining capabilities in Word, and faster deck building in PowerPoint.
+
+              Read more: https://t.co/999PMASk8V https://t.co/ImLAd00tmA</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="https://x.com/claudeai/status/2133249367868092649" target="_blank" rel="noopener noreferrer">原始链接 / Source →</a>
+        <button class="eureka-btn" type="button" title="Save to Eurekas" data-title="Claude" data-url="https://x.com/claudeai/status/2133249367868092649" data-author="Claude">💡 Eureka</button>
+      </div>
+    </article>
+
+    <article class="card" data-author-key="x:amasad" data-author-name="Amjad Masad" data-author-tag="" data-author-handle="@amasad" data-author-avatar="../assets/avatars/x-amasad.jpg">
+      <div class="card-header">
+        <div class="avatar"><img src="../assets/avatars/x-amasad.jpg" alt="Amjad Masad avatar"><span class="avatar-fallback">AM</span></div>
+        <div class="author-info">
+          <div class="author-name-row">
+            <div class="author-name">Amjad Masad</div>
+            <div class="author-tag is-inline"></div>
+          </div>
+          <div class="author-handle">@amasad</div>
+        </div>
+        <div class="card-controls">
+          <button class="view-toggle is-active" type="button" data-view-target="rewrite">速读</button>
+          <button class="view-toggle" type="button" data-view-target="original">原文</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="lang-col cn">
+          <div class="lang-label">中文</div>
+          <div class="content-shell">
+            <div class="content-variant is-active" data-view="rewrite">
+              <p>Replit CEO Amjad Masad 宣布把 Cline 带入 Replit，并特别提到他一直欣赏 Cline 团队如何在公开环境里展示 coding agent 的能力。这个组合很有意味：Replit 过去在把软件开发带给企业里的更多人，Cline 则把专业开发者带进同一个工作空间。</p>
+            </div>
+            <div class="content-variant" data-view="original">
+              <p>我一直很欣赏 @sdrzn 和 Cline 团队做出的东西。他们是最早向世界展示 coding agent 能做什么的团队之一，而且全程公开进行。
+
+              我们一直专注于把软件开发带给企业里的每个人。有了 Cline，我们把专业开发者带进同一个工作空间。
+
+              欢迎加入 Replit！</p>
+            </div>
+          </div>
+        </div>
+        <div class="lang-col en">
+          <div class="lang-label">English</div>
+          <div class="content-shell">
+            <div class="content-variant is-active" data-view="rewrite">
+              <p>Replit CEO Amjad Masad says the company is bringing Cline into Replit after admiring how the team demonstrated coding agents in the open. The stated combination is telling: Replit has been bringing software development to enterprise, while Cline brings professional developers into the same workspace.</p>
+            </div>
+            <div class="content-variant" data-view="original">
+              <p>I always admired what @sdrzn and team built at Cline. They were one of the first to show the world what coding agents could do, and did it all in the open.
+
+              We’ve been focused on bringing software dev to everyone in the enterprise. With Cline, we bring professional developers into the same workspace.
+
+              Welcome to Replit!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="https://x.com/amasad/status/2133238550019653859" target="_blank" rel="noopener noreferrer">原始链接 / Source →</a>
+        <button class="eureka-btn" type="button" title="Save to Eurekas" data-title="Amjad Masad" data-url="https://x.com/amasad/status/2133238550019653859" data-author="Amjad Masad">💡 Eureka</button>
+      </div>
+    </article>
+  </section>
+
+  <section class="section-header">
+    <div class="section-label">Theme 04</div>
+    <h2 class="section-title">The Frontier Is Still Weird / 前沿仍然应该有点怪</h2>
+    <p class="section-desc">当大家都在追逐更快的 AI 应用时，真正值得下注的方向可能仍然是看起来不合群、甚至暂时难以解释的东西。</p>
+  </section>
+  <section class="feed">
+    <article class="card" data-author-key="x:adityaag" data-author-name="" data-author-tag="" data-author-handle="" data-author-avatar="">
+      <div class="card-header">
+        <div class="avatar is-fallback"><img src="" alt="Author avatar"><span class="avatar-fallback"></span></div>
+        <div class="author-info">
+          <div class="author-name-row">
+            <div class="author-name"></div>
+            <div class="author-tag is-inline"></div>
+          </div>
+          <div class="author-handle"></div>
+        </div>
+        <div class="card-controls">
+          <button class="view-toggle is-active" type="button" data-view-target="rewrite">速读</button>
+          <button class="view-toggle" type="button" data-view-target="original">原文</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="lang-col cn">
+          <div class="lang-label">中文</div>
+          <div class="content-shell">
+            <div class="content-variant is-active" data-view="rewrite">
+              <p>Aditya Agarwal 认为，如果所有人都用 AI 把同一个想法做快 10 倍，那还不够。他对前沿工作的筛选标准更苛刻：你今天愿意尝试什么，是两年前根本不会碰的？</p>
+              <p>他举的例子是 Goodfire 早期让模型像海盗一样说话的 demo。它当时看起来很傻，却暴露了一个重要方向：人们可以理解并直接操纵模型内部。这里既有技术判断，也有品味判断：真正有野心的工作通常先显得奇怪，后来才显得必然，所以创始人需要一个允许探索的环境，以及在市场还没替你解释清楚之前就能承担风险的资源。</p>
+            </div>
+            <div class="content-variant" data-view="original">
+              <p>我一直听到有人说，团队用 AI 快了 10 倍。
+
+              但我遇到的很多聪明人，正在做同一个想法的不同版本。
+
+              我更感兴趣的是：你今天愿意尝试什么，是两年前根本不会碰的？
+
+              这也是我们把 SPC 重新聚焦到前沿技术和市场的原因。
+
+              我们会错过下一波 AI 采用浪潮中诞生的一些非凡公司。我对此接受。现在是技术领域一个独特的时刻，我们希望把时间和资源投入给那些会从根本上改变未来十年可能性的人。
+
+              这类前沿工作一开始往往看起来有点奇怪（或冒险）。
+
+              @GoodfireAI 的 @banburismus_ 早期 demo 之一，是把 Llama 3.3 里的一个 feature 调高，让它像海盗一样说话。
+
+              这个看似愚蠢的实验下面，是一个深刻的洞察：我们可以理解并直接操纵 AI 模型的内部工作方式。本周，Goodfire 宣布融资 $200M 来追求这个愿景。
+
+              事后很容易看出野心，难的是当你只看到一个像海盗说话的模型时，还愿意相信它。
+
+              但如果我们相信这是一个鼓励创始人大胆冒险的时刻，我们也应该愿意承担这些风险。
+
+              所以我们正在重新思考追求前沿工作需要的两件事：
+
+              1/ 环境。
+
+              我们有意识地把更多研究者、科学家、机器人专家和开源贡献者带进 SPC。他们很多人并不认为自己是创始人。我们支持的一些最有意思的公司，正是从这里开始的。
+
+              每天和那些会迫使你重新审视自己野心的人待在一起，有一种非常强大的力量。
+
+              野心会传染。
+
+              2/ 资源。
+
+              我们筹集了 $575M，支持人们从第一次实验一直走到规模化。我们正在开发更灵活的方式，为探索提供资金并和创始人分担技术风险。
+
+              我们也在上线算力，先提供 $500K credits，并在 2027 年扩展到为被投公司提供专用集群。
+
+              关于环境和资源，我们很快还会有更多消息。</p>
+            </div>
+          </div>
+        </div>
+        <div class="lang-col en">
+          <div class="lang-label">English</div>
+          <div class="content-shell">
+            <div class="content-variant is-active" data-view="rewrite">
+              <p>Aditya Agarwal argues that &#39;10x faster with AI&#39; is not enough if everyone uses that speed to build the same idea. His filter for frontier work is more demanding: what are you willing to attempt now that you would not have touched two years ago?</p>
+              <p>The example he gives is Goodfire&#39;s early pirate-voice demo, which looked silly until it exposed a way to understand and manipulate model internals. The lesson is about taste as much as technology: ambitious work often looks strange before it looks inevitable, so the environment and resources around founders need to support exploration before the market has explained it.</p>
+            </div>
+            <div class="content-variant" data-view="original">
+              <p>I keep hearing about teams building 10x faster with AI.
+
+              Yet so many of the smartest people I meet are building versions of the same idea.
+
+              I’m much more interested in what you’re willing to attempt today that you wouldn’t have touched two years ago.
+
+              This is a big part of why we&#39;ve refocused @spc exclusively on people working on frontier technologies and markets.
+
+              We’ll miss some extraordinary businesses built in the coming wave of AI adoption. I’m comfortable with that. I think this is a unique moment in technology and we want to commit our time and resources to the people who will fundamentally change what’s possible over the next decade.
+
+              This sort of frontier work often looks a little weird (or risky) at first.
+
+              One of @banburismus_ early demos at @GoodfireAI involved turning up a feature inside Llama 3.3 to make it talk like a pirate.
+
+              Beneath that seemingly silly experiment was a profound insight. We could understand and directly manipulate the internal workings of AI models. This week, Goodfire announced a $200M raise to pursue that vision.
+
+              It’s easy to recognize ambition in hindsight. It’s much harder to believe it when all you’ve seen is a model talking like a pirate.
+
+              But if we believe this is a moment for founders to take big risks, we should be willing to take them too.
+
+              This is why we’re rethinking two things about what it takes to pursue frontier work:
+
+              1/ The environment.
+
+              We’ve deliberately brought more researchers, scientists, roboticists, and open-source contributors into SPC. Many don’t think of themselves as founders. Some of the most interesting companies we’ve backed started precisely this way.
+
+              There’s something incredibly powerful about spending your days surrounded by people whose ambitions force you to reconsider your own.
+
+              Ambition is infectious.
+
+              2/ The resources.
+
+              We raised $575M to back people from their first experiment through scale. We’re developing more flexible ways to fund exploration and share technical risk with founders.
+
+              We’re also bringing compute online, starting with $500K in credits and expanding to dedicated clusters for our companies in 2027.
+
+              We&#39;ll have more to announce soon on both the environment and resources at SPC.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="https://x.com/adityaag/status/2133263628061049275" target="_blank" rel="noopener noreferrer">原始链接 / Source →</a>
+        <button class="eureka-btn" type="button" title="Save to Eurekas" data-title="" data-url="https://x.com/adityaag/status/2133263628061049275" data-author="">💡 Eureka</button>
+      </div>
+    </article>
+  </section>
+
+  <footer data-source-note="Source: Follow Builders curated daily digest. Rebuilt from the 2026-12-17 source feeds.">Source: Follow Builders curated daily digest. Rebuilt from the 2026-12-17 source feeds.</footer>
+
+  <script>
+    function getTemplateAuthorSources() {
+      const sources = window.AI_BUILDERS_TEMPLATE_SOURCES || {};
+      return { identities: sources.identities || {}, avatars: sources.avatars || {} };
+    }
+
+    function getAuthorInitials(name) {
+      return (name || '').split(/\s+/).filter(Boolean).slice(0, 2).map(function(part) { return part[0]; }).join('').toUpperCase();
+    }
+
+    function hydrateTemplateCopy() {
+      const intro = document.querySelector('.intro');
+      if (intro) {
+        const kicker = intro.querySelector('.intro-kicker');
+        const copy = intro.querySelector('.intro-copy');
+        if (kicker) kicker.textContent = intro.dataset.kicker || '';
+        if (copy) copy.textContent = intro.dataset.text || '';
+      }
+
+      const footer = document.querySelector('footer');
+      if (footer) footer.textContent = footer.dataset.sourceNote || '';
+
+      const rewriteLabel = document.body.dataset.viewLabelRewrite || '速读';
+      const originalLabel = document.body.dataset.viewLabelOriginal || '原文';
+      document.querySelectorAll('.view-toggle').forEach(function(button) {
+        if (button.dataset.viewTarget === 'rewrite') button.textContent = rewriteLabel;
+        if (button.dataset.viewTarget === 'original') button.textContent = originalLabel;
+      });
+    }
+
+    function hydrateAuthorMeta() {
+      const sources = getTemplateAuthorSources();
+      document.querySelectorAll('.card').forEach(function(card) {
+        const authorKey = card.dataset.authorKey || '';
+        const identity = sources.identities[authorKey] || {};
+        const avatarEntry = sources.avatars[authorKey] || {};
+
+        const name = identity.name || card.dataset.authorName || '';
+        const rawHandle = identity.handle || card.dataset.authorHandle || '';
+        const handle = rawHandle && rawHandle.startsWith('@') ? rawHandle : (rawHandle ? '@' + rawHandle : '');
+        const tag = identity.label || card.dataset.authorTag || '';
+        const avatar = avatarEntry.fileUrl || avatarEntry.localPath || card.dataset.authorAvatar || '';
+
+        const nameNode = card.querySelector('.author-name');
+        const tagNode = card.querySelector('.author-tag');
+        const handleNode = card.querySelector('.author-handle');
+        const avatarNode = card.querySelector('.avatar');
+        const avatarImg = card.querySelector('.avatar img');
+        const avatarFallback = card.querySelector('.avatar-fallback');
+
+        if (nameNode) nameNode.textContent = name;
+        if (tagNode) tagNode.textContent = tag;
+        if (handleNode) handleNode.textContent = handle;
+        if (avatarImg) {
+          avatarImg.src = avatar;
+          avatarImg.alt = name ? name + ' avatar' : 'Author avatar';
+        }
+        if (avatarNode) avatarNode.classList.toggle('is-fallback', !avatar);
+        if (avatarFallback) avatarFallback.textContent = getAuthorInitials(name);
+      });
+    }
+
+    function updateEditionStrip() {
+      const publishDate = document.body.dataset.publishDate;
+      const editionName = document.body.dataset.editionName || '双语精选版';
+      const editionStrip = document.getElementById('edition-strip-text');
+      if (!publishDate || !editionStrip) return;
+
+      const issueNumber = document.body.dataset.issueNumber || '';
+      if (!issueNumber) return;
+
+      const selectedCount = document.querySelectorAll('.card').length;
+      const authorCount = new Set([].slice.call(document.querySelectorAll('.author-handle')).map(function(node) { return node.textContent.trim(); }).filter(Boolean)).size;
+      const themeCount = document.querySelectorAll('.section-header').length;
+      const parts = ['第 ' + issueNumber + ' 期', publishDate, editionName, selectedCount + ' 条精选', authorCount + ' 位作者', themeCount + ' 个主题'];
+      editionStrip.innerHTML = parts.map(function(part) { return '<span class="edition-item">' + part + '</span>'; }).join('<span class="edition-sep">|</span>');
+    }
+
+    function measureVariantHeight(variant) {
+      const prevPosition = variant.style.position;
+      const prevInset = variant.style.inset;
+      const prevVisibility = variant.style.visibility;
+      const prevPointerEvents = variant.style.pointerEvents;
+      const prevOpacity = variant.style.opacity;
+      const prevTransform = variant.style.transform;
+      const prevTransition = variant.style.transition;
+      const prevOverflowY = variant.style.overflowY;
+      const prevDisplay = variant.style.display;
+
+      variant.style.position = 'relative';
+      variant.style.inset = 'auto';
+      variant.style.visibility = 'hidden';
+      variant.style.pointerEvents = 'none';
+      variant.style.opacity = '1';
+      variant.style.transform = 'none';
+      variant.style.transition = 'none';
+      variant.style.overflowY = 'visible';
+      variant.style.display = 'block';
+
+      const height = variant.scrollHeight;
+
+      variant.style.position = prevPosition;
+      variant.style.inset = prevInset;
+      variant.style.visibility = prevVisibility;
+      variant.style.pointerEvents = prevPointerEvents;
+      variant.style.opacity = prevOpacity;
+      variant.style.transform = prevTransform;
+      variant.style.transition = prevTransition;
+      variant.style.overflowY = prevOverflowY;
+      variant.style.display = prevDisplay;
+
+      return Math.ceil(height);
+    }
+
+    function getTargetHeight(shell, target) {
+      const variant = shell.querySelector('.content-variant[data-view="' + target + '"]');
+      return measureVariantHeight(variant);
+    }
+
+    function syncShellHeights() {
+      document.querySelectorAll('.content-shell').forEach(function(shell) {
+        const active = shell.querySelector('.content-variant.is-active');
+        const target = active ? active.dataset.view : 'rewrite';
+        shell.style.height = getTargetHeight(shell, target) + 'px';
+      });
+    }
+
+    let resizeTimer = null;
+    window.addEventListener('resize', function() {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(syncShellHeights, 120);
+    });
+
+    document.querySelectorAll('.card').forEach(function(card) {
+      const buttons = card.querySelectorAll('.view-toggle');
+      const shells = card.querySelectorAll('.content-shell');
+
+      buttons.forEach(function(button) {
+        button.addEventListener('click', function() {
+          const target = button.dataset.viewTarget;
+          if (button.classList.contains('is-active')) return;
+
+          buttons.forEach(function(btn) {
+            btn.classList.toggle('is-active', btn === button);
+          });
+
+          shells.forEach(function(shell) {
+            const current = shell.querySelector('.content-variant.is-active');
+            const next = shell.querySelector('.content-variant[data-view="' + target + '"]');
+            if (!current || !next || current === next) return;
+
+            shell.style.height = shell.offsetHeight + 'px';
+            requestAnimationFrame(function() {
+              current.classList.remove('is-active');
+              next.classList.add('is-active');
+              shell.style.height = getTargetHeight(shell, target) + 'px';
+            });
+          });
+        });
+      });
+    });
+
+    hydrateTemplateCopy();
+    hydrateAuthorMeta();
+    updateEditionStrip();
+    syncShellHeights();
+
+    // Eureka save buttons
+    var EUREKA_URL = 'http://127.0.0.1:8087/eureka';
+    function showToast(msg, isError) {
+      var t = document.querySelector('.eureka-toast');
+      if (!t) {
+        t = document.createElement('div');
+        t.className = 'eureka-toast';
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      if (isError) t.style.background = '#c0392b';
+      else t.style.background = '#1a1a1a';
+      t.classList.add('show');
+      setTimeout(function() { t.classList.remove('show'); }, 2200);
+    }
+    document.querySelectorAll('.eureka-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var title = this.dataset.title || '';
+        var url = this.dataset.url || '';
+        var author = this.dataset.author || '';
+        var note = title ? title.slice(0, 80) : '';
+        var origText = this.textContent;
+        this.textContent = '...';
+        this.disabled = true;
+        fetch(EUREKA_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title: note, url: url, author: author })
+        }).then(function(r) { return r.json(); })
+          .then(function(d) {
+            btn.textContent = d.ok ? '✓ Saved' : '✗ Error';
+            showToast(d.ok ? 'Saved to Eurekas ✓' : 'Save failed: ' + (d.error || 'unknown'), !d.ok);
+            if (d.ok) setTimeout(function() { btn.textContent = origText; btn.disabled = false; }, 1500);
+            else { btn.textContent = origText; btn.disabled = false; }
+          })
+          .catch(function(e) {
+            btn.textContent = origText; btn.disabled = false;
+            showToast('Eureka server not running — start it first', true);
+          });
+      });
+    });
+  </script>
+</body>
+</html>
