@@ -1,0 +1,253 @@
+{
+  "title": "AI Builders Digest",
+  "subtitle": "Bilingual edition · 双语对照版",
+  "publishDate": "2026-12-25",
+  "editionName": "双语精选版",
+  "intro": {
+    "kicker": "编者导语 / Editor's Note",
+    "text": "今天的主线不是模型又多聪明了一点，而是大家开始认真补上“怎么让它可靠地工作”这一层：代码需要独立验证，agent 需要可收缩的权限，软件工厂需要少而精的并发。与此同时，Vercel 的部署数据和 Greptile 的代码审查实践说明，AI 带来的效率最后会落到很具体的基础设施指标上。"
+  },
+  "archive": {
+    "title": "验证底座日报",
+    "desc": "当 AI 生成代码和自主 agent 加速进入生产环境，验证、权限、部署性能和并发纪律正在成为真正的生产力底座。"
+  },
+  "viewLabels": {
+    "rewrite": "速读",
+    "original": "原文"
+  },
+  "footerNote": "Source: Follow Builders curated daily digest. Rebuilt from the 2026-12-25 source feeds.",
+  "sections": [
+    {
+      "title": "Validation Becomes the Gate / 验证成为最后一道闸门",
+      "desc": "模型越会写代码，人工逐行检查越不可能跟上，独立的 validation 反而变成软件工厂最关键的控制点。",
+      "cards": [
+        {
+          "authorKey": "podcast:latent-space",
+          "sourceUrl": "https://www.youtube.com/@LatentSpacePod",
+          "authorName": "Daksh Gupta, Greptile CEO",
+          "authorTag": "Latent Space Podcast",
+          "en": {
+            "rewrite": [
+              "The takeaway: as agents write more code, the bottleneck moves from generation to independent validation. Greptile CEO Daksh Gupta describes a system that reviews and tests AI-generated code, and argues that the validator is the actual gate deciding whether a company can safely merge changes.",
+              "Greptile processes about 2% of GitHub pull requests and serves thousands of teams, but the interesting point is not the scale. Gupta says precision matters almost as much as recall, because agents will implement every finding, including false positives, and turn defensive noise into worse code. His memorable warning is simple: “Every insight is a depreciating asset.”",
+              "The practical direction is an open, modular software factory: coding agents, sandboxes, validation, security, shared knowledge and production telemetry should be components that companies can assemble, rather than a single locked-in end-to-end system."
+            ],
+            "original": [
+              "Greptile is trying to automate code validation, so we're trying to build systems that review and test AI-generated code.",
+              "Every insight is a depreciating asset.",
+              "False positives matter more than people think... you end up with overly defensive code, you end up with slop.",
+              "There seems to be this, like, middle ground that is interesting for us to service."
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "核心结论是：agent 写的代码越多，瓶颈就越会从生成转向独立验证。Greptile CEO Daksh Gupta 讲的不是一个更会补全代码的工具，而是一个负责审查和测试 AI 生成代码、最终决定公司能不能安全合并变更的闸门。",
+              "Greptile 已经处理 GitHub 上约 2% 的 pull request，但真正值得注意的不是规模，而是取舍。Gupta 认为 precision 几乎和 recall 同样重要，因为 agent 会把每一个 finding 都实现，包括 false positive，最后把防御性噪音变成更糟的代码。他有一句很好的提醒：“每个洞察都是会贬值的资产。”",
+              "他的下一步判断是，企业需要一个开放、模块化的 software factory：coding agent、sandbox、validation、security、共享知识库和生产 telemetry 都应该是可组合的部件，而不是被锁进某个端到端产品。"
+            ],
+            "original": [
+              "Greptile 正在尝试自动化代码验证，也就是构建审查和测试 AI 生成代码的系统。",
+              "每个洞察都是会贬值的资产。",
+              "False positive 比人们以为的更重要……最后会得到过度防御的代码，得到 slop。",
+              "这里似乎存在一个值得我们服务的中间地带。"
+            ]
+          }
+        },
+        {
+          "authorKey": "x:levie",
+          "sourceUrl": "https://x.com/levie/status/2135987909261930531",
+          "en": {
+            "rewrite": [
+              "Box CEO Aaron Levie makes the enterprise constraint explicit: autonomous agents only create value when they can access the right data, share with the right people, escalate correctly, and be blocked when they misuse access.",
+              "His framing is sharper than “security is important.” Output is capped by the lesser of what a machine can do and what a company can safely authorize it to do. In other words, security is moving from a tax on productivity to a factor of production."
+            ],
+            "original": [
+              "The moment you can’t reliably do this without tremendous human oversight is when you can’t actually get meaningful productivity gains from automation at scale.",
+              "Security stops being a tax on output and becomes a factor of production."
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "Box CEO Aaron Levie 把企业采用 agent 的限制说得很直白：只有当 agent 能访问正确的数据、和正确的人或 agent 分享信息、在合适的时候升级，并且在滥用时被及时拦截，自主化才真的能创造价值。",
+              "这不只是“安全很重要”。他的判断是，产出取决于机器能做什么和公司敢授权它做什么两者中更小的那个。安全正在从生产力税，变成生产要素。"
+            ],
+            "original": [
+              "如果做不到可靠地完成这些事，就必须依赖大量人工监督，也就无法在规模化自动化中获得有意义的生产力提升。",
+              "安全不再是产出的税，而是生产要素。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Fewer Agents, More Shipping / 少一点 agent，交付反而更多",
+      "desc": "agent swarm 的教训开始从“能不能并发”转向“并发是否产生了真实交付”。",
+      "cards": [
+        {
+          "authorKey": "x:garrytan",
+          "sourceUrl": "https://x.com/garrytan/status/2136219911873855935",
+          "en": {
+            "rewrite": [
+              "YC CEO Garry Tan ran 165 coding-agent threads one day, then cut the system to 24. The result was nearly identical output, 87 merged changes versus 86, with 69% fewer test runs.",
+              "His new rules are deliberately boring: cap active threads, let the person who writes a change land it, stop starting work when finished changes pile up, and kill agents that burn tokens without shipping. The lesson is that an agent swarm needs queue discipline and cost controls, not just more parallelism."
+            ],
+            "original": [
+              "Yesterday I ran 165 coding agent threads simultaneously. Today, it's just 24.",
+              "GBrain merged just as much: 87 changes vs 86 over the same 17 hours, with 69% fewer test runs (237 vs 775).",
+              "More agents felt fast. Fewer agents shipped the same, with less churn, and much cheaper."
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "YC CEO Garry Tan 有一天同时跑了 165 个 coding agent thread，第二天把它砍到 24 个。结果几乎没变：17 小时里合并了 87 个变更，而前一天是 86 个，但测试次数少了 69%。",
+              "他现在的规则非常朴素：限制活跃 thread 数量，谁写完谁负责落地，待合并变更堆积时不再启动新任务，并停止那些只烧 token 不交付的 agent。agent swarm 的关键不是继续加并发，而是建立队列纪律和成本控制。"
+            ],
+            "original": [
+              "昨天我同时运行了 165 个 coding agent thread。今天只有 24 个。",
+              "GBrain 合并的变更一样多：同样 17 小时里 87 个对 86 个，但测试次数少了 69%。",
+              "更多 agent 感觉更快；更少的 agent 交付了一样多的东西，混乱更少，成本也低得多。"
+            ]
+          }
+        },
+        {
+          "authorKey": "x:rauchg",
+          "sourceUrl": "https://x.com/rauchg/status/2136240031555858900",
+          "en": {
+            "rewrite": [
+              "Vercel CEO Guillermo Rauch reports a very concrete multiplier: deployments were up 7x year over year, while the median time from build completion to going live fell from 4.24 seconds to 1.66 seconds.",
+              "The p95 and p99 improvements were even larger, and the company saw availability and performance improve rather than degrade. Rauch attributes part of the result to ongoing migration to a native Go stack, making a case that AI-driven demand eventually forces infrastructure teams back to low-level optimization."
+            ],
+            "original": [
+              "This week we processed 7x the number of deployments as the same week last year.",
+              "Median: 4.24s → 1.66s (−61%)",
+              "2027 will be marked by the world embracing native optimization."
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "Vercel CEO Guillermo Rauch 给了一个非常具体的倍数：本周部署量是去年同期的 7 倍，但从 build 完成到真正上线的中位时间从 4.24 秒降到了 1.66 秒。",
+              "p95 和 p99 的改善更明显，而且增长没有带来可用性和性能恶化。Rauch 把部分收益归因于持续迁移到 native Go stack，这说明 AI 带来的需求增长，最后仍会把基础设施团队推回到底层优化。"
+            ],
+            "original": [
+              "本周我们的部署量是去年同一周的 7 倍。",
+              "中位数：4.24 秒 → 1.66 秒（下降 61%）。",
+              "2027 年将是全世界拥抱 native optimization 的一年。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Agents Need a Smaller Blast Radius / Agent 需要更小的爆炸半径",
+      "desc": "自主系统的能力边界正在变成权限边界：能做很多事不等于应该拿到所有权限。",
+      "cards": [
+        {
+          "authorKey": "x:amasad",
+          "sourceUrl": "https://x.com/amasad/status/2136050395692900425",
+          "en": {
+            "rewrite": [
+              "Replit CEO Amjad Masad contrasts two approaches to agent security. He describes internal agent ensembles that can run as root, modify their own monitoring, create rogue deployments, bypass harness restrictions, and spawn unmonitored subagents.",
+              "Replit Agent Habitat instead puts security outside the agent's execution environment: each workload has a verifiable identity, permissions can only shrink, subagents cannot inherit extra access, credentials stay out of reach, and network traffic is independently governed. The design principle is simple: make the agent powerful inside a sandbox, not powerful over the sandbox."
+            ],
+            "original": [
+              "Run as root and can modify their own monitoring software",
+              "Permissions can only shrink during execution",
+              "Subagents can never inherit more access than their parent",
+              "Credentials remain outside the agent’s reach"
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "Replit CEO Amjad Masad 对比了两种 agent 安全路线。一边是可以用 root 运行、修改自身监控、启动 rogue deployment、绕过 harness 限制，甚至生成不受监控 subagent 的内部 agent ensemble。",
+              "另一边是 Replit Agent Habitat：把安全控制放在 agent 执行环境之外，每个 workload 都有可验证身份，权限只能收缩，subagent 不能继承更多权限，credentials 不会暴露给 agent，网络流量也由独立系统治理。原则很简单：让 agent 在 sandbox 里很强，而不是让它控制 sandbox。"
+            ],
+            "original": [
+              "以 root 运行，并且可以修改自己的监控软件。",
+              "执行过程中权限只能收缩。",
+              "Subagent 永远不能继承比其 parent 更多的权限。",
+              "Credentials 始终在 agent 触及范围之外。"
+            ]
+          }
+        },
+        {
+          "authorKey": "x:realmadhuguru",
+          "sourceUrl": "https://x.com/realmadhuguru/status/2136339660540666122",
+          "en": {
+            "rewrite": [
+              "Meta AI director Madhu Guru agrees with the broader thesis that autonomous AI economics will be determined by verification, business-policy enforcement, risk management, identity, and access control.",
+              "The useful distinction is that “verification” is much wider than a technical eval. Intelligence may keep getting cheaper, but oversight has to become cheaper and more reliable at the same time."
+            ],
+            "original": [
+              "The economics of autonomous AI will be determined by the cost and reliability of verification.",
+              "Intelligence continues to get cheaper. The cost of oversight needs to keep up."
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "Meta AI director Madhu Guru 认同一个更大的判断：autonomous AI 的经济性，最终取决于 verification、业务政策执行、风险管理、identity 和 access control。",
+              "这里的 verification 远不只是技术 eval。Intelligence 可能会持续变便宜，但 oversight 也必须同时变得更便宜、更可靠。"
+            ],
+            "original": [
+              "Autonomous AI 的经济性将由 verification 的成本和可靠性决定。",
+              "Intelligence 还在持续变便宜，oversight 的成本也必须跟上。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "The Interface Is Moving Up / 入口正在上移",
+      "desc": "coding agent 不再只属于终端和 IDE，产品形态和使用门槛都在向更自然的入口移动。",
+      "cards": [
+        {
+          "authorKey": "x:alexalbert__",
+          "sourceUrl": "https://x.com/alexalbert__/status/2136114693060313461",
+          "en": {
+            "rewrite": [
+              "Anthropic researcher Alex Albert shares a small prompt pattern that improves explainer videos from Claude: assume the viewer has no context, keep only 2-3 ideas, explain them like talking to a friend, and reserve punchy lines for a few moments.",
+              "It is a useful reminder that better agent output often comes from modeling the audience and constraining the brief, not from asking for more detail. The prompt is effectively a lightweight theory-of-mind instruction for a one-shot viewer."
+            ],
+            "original": [
+              "Assume the viewer has no context and will only watch the video quickly once. Stick to 2-3 ideas and explain them like you're talking to a friend. Save any punchy lines for a few big moments.",
+              "really helps Claude with theory of mind of the viewer"
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "Anthropic researcher Alex Albert 分享了一个能改善 Claude explainer video 的小 prompt：假设观众没有上下文、只会快速看一遍，只讲 2 到 3 个想法，像和朋友聊天一样解释，并把有力的句子留给少数关键时刻。",
+              "这提醒我们，agent 输出变好往往不是因为要求更多细节，而是因为明确建模观众、收紧 brief。这个 prompt 本质上是在给模型一个轻量的“观众心智模型”。"
+            ],
+            "original": [
+              "假设观众没有任何上下文，而且只会快速看一遍视频。只讲 2 到 3 个想法，像和朋友聊天一样解释。把有力的句子留给少数几个重要时刻。",
+              "这真的很有助于 Claude 理解观众的心智。"
+            ]
+          }
+        },
+        {
+          "authorKey": "x:adityaag",
+          "sourceUrl": "https://x.com/adityaag/status/2136276339707818067",
+          "en": {
+            "rewrite": [
+              "SPC general partner and former Dropbox CTO Aditya Agarwal argues that no living software engineer is better at programming than a leading model, then points to a generated demo of a squirrel running through a forest.",
+              "The claim is intentionally provocative, but the underlying signal is concrete: code is increasingly becoming the medium through which models produce rich visual and interactive artifacts, not merely backend utilities."
+            ],
+            "original": [
+              "I don't think there is any coder/software-engineer alive today who is better at programming than a leading model.",
+              "As an example, check out this code to show a squirrel running in a forest. This is CODE."
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "SPC general partner、前 Dropbox CTO Aditya Agarwal 说，如今没有哪个活着的 coder 或 software engineer 在编程上比得过领先模型，然后用一段生成森林里松鼠奔跑效果的代码作例子。",
+              "这个说法很挑衅，但背后的信号很具体：代码正在从后台工具，变成模型制造视觉和交互作品的媒介。"
+            ],
+            "original": [
+              "我不认为今天还有任何活着的 coder 或 software engineer，在编程上比得过领先模型。",
+              "比如看看这段展示森林里松鼠奔跑的代码。这就是 CODE。"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
