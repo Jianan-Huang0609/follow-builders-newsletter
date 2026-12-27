@@ -1,0 +1,199 @@
+{
+  "title": "AI Builders Digest",
+  "subtitle": "Bilingual edition · 双语对照版",
+  "publishDate": "2026-12-28",
+  "editionName": "双语精选版",
+  "intro": {
+    "kicker": "编者导语 / Editor's Note",
+    "text": "今天的主线不是又一个模型发布，而是 AI 正在把工作方式重新拉开差距：有人开始让 agent 同时处理多件事，有人把设计判断、代码审查和团队流程做成系统。真正难的部分也越来越清楚了：把一个 AI 产出的奇迹安全、正确地交付出去，才算完成。"
+  },
+  "archive": {
+    "title": "Agent 工作流日报",
+    "desc": "从多任务 agent、设计画布到代码签收与团队流程，今天的 feed 指向同一个变化：优势正在从模型本身转移到工作系统。"
+  },
+  "viewLabels": {
+    "rewrite": "速读",
+    "original": "原文"
+  },
+  "footerNote": "Source: Follow Builders curated daily digest. Rebuilt from the 2026-12-28 source feeds.",
+  "sections": [
+    {
+      "title": "Agents Change the Workflow / Agent 正在改写工作流",
+      "desc": "模型能力的变化，开始直接体现在人们如何分配任务、组织上下文和做设计决策。",
+      "cards": [
+        {
+          "authorKey": "x:trq212",
+          "sourceUrl": "https://x.com/trq212/status/2136923689232855137",
+          "en": {
+            "rewrite": [
+              "Thariq, an OpenAI builder, points to a subtle but important shift: models can now handle several things at once, where six to eight months ago they often needed to be pushed through one task at a time. His practical anti-slop prompt asks the model to keep a running list of taste and design decisions that were not specified, then report the alternatives it considered.",
+              "That turns the agent from a black-box implementer into a collaborator whose judgment can be inspected. The useful upgrade is not only more parallel work; it is making the hidden choices visible at the end."
+            ],
+            "original": [
+              "this is an example of how models get smarter in non-linear ways, they can now easily do multiple things at once\n\nI remember trying to prompt the model to do this with a tool call maybe 6-8 months ago, and it just wouldn't. It could only think about the task in front of it.",
+              "a prompt I've been liking to avoid slop:\n\nwhile implementing this, keep a running list of the taste and design decisions you run into that weren't in my prompt. Output them for me at the end, along with the other options you considered for each one."
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "OpenAI builder Thariq 观察到一个很细微、但很关键的变化：模型现在可以同时处理多件事，而六到八个月前，它往往还需要人把任务一件件推进。他还分享了一个减少 slop 的实用 prompt：让模型持续记录那些没有写进需求、却影响了结果的品味和设计判断，最后连同考虑过的替代方案一起汇报。",
+              "这让 agent 不再只是一个黑箱执行者，而更像一个可以检查判断过程的协作者。真正的升级不只是并行能力变强，而是模型藏在过程里的选择终于可以被看见。"
+            ],
+            "original": [
+              "这是模型以非线性方式变聪明的例子：它们现在可以轻松同时做多件事。六到八个月前，我还试过用 tool call 提示模型这样做，但它就是做不到，只能思考眼前的任务。",
+              "我最近喜欢用这个 prompt 来避免 slop：实现过程中，持续记录那些需求里没有写、但你遇到的品味和设计决策。最后把它们和你考虑过的其他选项一起输出。"
+            ]
+          }
+        },
+        {
+          "authorKey": "x:petergyang",
+          "sourceUrl": "https://x.com/petergyang/status/2137030602838958093",
+          "en": {
+            "rewrite": [
+              "Peter Yang highlights Claude's Design canvas, triggered with /design, as a missing workflow layer in other coding products. He iterates on the interface in the canvas first, then asks Claude to build it, because implementation has become the easy part.",
+              "The implication is straightforward: as code generation gets cheaper, the place where users shape the product before implementation becomes a real differentiator."
+            ],
+            "original": [
+              "I do really like one thing in the Claude app - @nateparrott's Claude Design canvas (you can trigger it with /design).\n\nI do most of my iterations in the canvas before telling Claude to build the app or feature (the building part is easy now!)\n\nKinda surprising neither Codex nor Antigravity have this built-in design functionality."
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "Peter Yang 特别提到 Claude 里的 Design canvas，用 /design 就能打开。现在他会先在画布里反复迭代界面，再让 Claude 去构建，因为「把东西做出来」已经变成相对容易的部分。",
+              "这说明一个很直接的趋势：当写代码越来越便宜，用户在实现之前塑造产品的那个空间，反而会成为 coding 产品真正拉开差距的地方。"
+            ],
+            "original": [
+              "我很喜欢 Claude app 里的一点：@nateparrott 做的 Claude Design canvas，可以用 /design 调出来。\n\n我大部分迭代都先在 canvas 里完成，再让 Claude 构建 app 或 feature（现在构建已经很容易了！）\n\n有点惊讶 Codex 和 Antigravity 都还没有内置这个设计功能。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Shipping Is the Real Test / 真正的难题是交付",
+      "desc": "AI 可以快速制造看起来神奇的东西，但生产环境会把安全、正确性和维护成本全部追回来。",
+      "cards": [
+        {
+          "authorKey": "x:rauchg",
+          "sourceUrl": "https://x.com/rauchg/status/2136922186317496670",
+          "en": {
+            "rewrite": [
+              "Vercel CEO Guillermo Rauch argues that the scarce skill is no longer producing an AI miracle; it is signing that miracle off for production. Even a tiny CLI has a large security and correctness surface, from supply-chain risk and release lifecycle to dependencies and explicit invariants.",
+              "His conclusion is a useful corrective to demo culture: the alpha is in producing something impressive and seeing it all the way through."
+            ],
+            "original": [
+              "Most people will produce miracles with AI, that they'll quickly forget about and get bored of.\n\nWhat no one is advertising is that software is still extraordinarily difficult to 'sign off on'. Meaning, you ship it to production, maintain, and sweat the details of.\n\nEven the most innocent, smallest CLI program you can produce has a *spectacularly large* security and correctness surface.\n\nEach thing you 'release' or dependency you replace is a mini-pandora box. From securing the supply chain of the program, through the release lifecycle, to keeping up with the most dynamic security landscape in history (think: post-quantum cryptography), to thoroughly enunciating its invariants and proving them.\n\nThe alpha seems to be in producing one of these miracles and seeing them all the way through."
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "Vercel CEO Guillermo Rauch 认为，现在稀缺的能力不再是用 AI 做出一个奇迹，而是敢把这个奇迹签字交付到生产环境。哪怕是最小的 CLI，也有巨大的安全和正确性边界：供应链、发布周期、依赖替换，以及能否说清并验证它的约束。",
+              "这句话是在提醒 demo 文化：真正的优势，是做出让人惊叹的东西之后，仍然把它一路维护到可以放心交付。"
+            ],
+            "original": [
+              "大多数人会用 AI 做出奇迹，然后很快忘掉它、对它感到厌倦。\n\n没人宣传的是，软件仍然极难被真正「签收」：把它发布到生产环境、维护它，并把细节打磨好。\n\n即使是最无害、最小的 CLI 程序，也有一个极其庞大的安全和正确性边界。\n\n你发布的每一件东西、替换的每一个依赖，都是一个小型潘多拉魔盒。从保护软件供应链，到发布生命周期，再到跟上历史上最动态的安全环境，以及完整说明并证明它的不变量。\n\n真正的优势，是做出一个奇迹，并把它一路交付到底。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Process Becomes the Moat / 流程正在变成护城河",
+      "desc": "同样的模型、预算和人才，配上不同的 harness、上下文和 review 流程，产出差距已经可以达到数量级。",
+      "cards": [
+        {
+          "authorKey": "x:levie",
+          "sourceUrl": "https://x.com/levie/status/2136848546066206939",
+          "en": {
+            "rewrite": [
+              "Box CEO Aaron Levie says two similar teams can now differ by 10-20x in output simply because of their technology and process choices. Model and harness design, testing, code review, parallelization, and context supplied to agents are creating a gap that is visible in a company's velocity.",
+              "His 2027 prediction is blunt: the teams that can redesign their processes from scratch have a major advantage, while everyone else needs to copy the best practices quickly."
+            ],
+            "original": [
+              "There’s never been a point in technology history where two extremely similar teams, with roughly the same budget, and the same level of talent, could have a 10-20x difference in output simply based on the choices they make in their tech and processes.\n\nThe underlying technology, workflows, and systems that are implemented to empower people to be able to work with agents are driving the greatest gap in execution that we’ve ever seen. Your model and harness, how you test and review code, your ability to parallelize agentic work, the ability to give agents the right context, and a few other choices are having night and day differences in output right now.\n\nWe're at a point, increasingly, where you can effectively guess a team or company's tech stack simply by looking at their velocity. Or, conversely, you can understand how quickly or slowly they're going to be based on their choices in architecture.\n\nIn 2027, this is going to show up as a major driver in differences in the kinds of output that teams and companies get from AI. The differences were conceptual in 2025, just showing initial signs of what this would look like in 2026, and will be stark by 2027.\n\nIf you get to design your processes from scratch it’s an amazing advantage right now. For everyone else the project is to adopt the best practices from the teams doing it the best as quickly as possible."
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "Box CEO Aaron Levie 说，现在两个预算和人才都差不多的团队，单靠技术和流程选择，就可能出现 10 到 20 倍的产出差距。模型和 harness 怎么设计、如何测试和 review 代码、能否并行推进 agent 工作、给 agent 什么上下文，这些选择已经会直接反映在团队速度上。",
+              "他对 2027 年的判断很直接：能从零设计流程的团队拥有巨大优势，其他团队要做的，就是尽快吸收那些做得最好的人正在使用的最佳实践。"
+            ],
+            "original": [
+              "技术史上从未有过这样的时刻：两个非常相似、预算大致相同、人才水平也相近的团队，仅仅因为技术和流程选择不同，产出就能相差 10 到 20 倍。\n\n为了让人们能够和 agent 一起工作而搭建的技术、工作流和系统，正在造成我们见过最大的执行差距。你的 model 和 harness、如何测试和 review 代码、并行处理 agent 工作的能力、给 agent 合适上下文的能力，以及其他一些选择，现在都在带来天壤之别的产出差异。\n\n现在你越来越可以仅仅通过一个团队或公司的速度，猜出它的技术栈。反过来，也可以从架构选择看出它会有多快或多慢。\n\n到 2027 年，这会成为 AI 产出差异的主要驱动因素。\n\n如果你能从零设计流程，现在就是巨大的优势。其他人的任务，是尽快采用那些做得最好的人正在使用的最佳实践。"
+            ]
+          }
+        },
+        {
+          "authorKey": "x:thsottiaux",
+          "sourceUrl": "https://x.com/thsottiaux/status/2137032230476333092",
+          "en": {
+            "rewrite": [
+              "OpenAI Codex and ChatGPT builder Thibault Sottiaux says the holiday period is putting OpenAI's GPU fleet to the test because users have more work than expected. It is a small operational note, but it is a concrete reminder that demand spikes are now infrastructure events, not just product analytics."
+            ],
+            "original": [
+              "The holidays is putting our GPU fleet to the test. Didn't expect you all to have so much to do"
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "OpenAI Codex 和 ChatGPT builder Thibault Sottiaux 说，假期正在把 OpenAI 的 GPU fleet 推到压力测试状态，因为用户要做的事情比他们预期的多。这是一条很短的运营记录，却说明了一个现实：需求高峰如今已经是基础设施事件，而不只是产品分析里的曲线。"
+            ],
+            "original": [
+              "假期正在把我们的 GPU fleet 推到压力测试状态。没想到大家有这么多事情要做。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Trust, Signals, and Incentives / 信任、信号与激励",
+      "desc": "当 agent 进入日常沟通和商业系统，透明度与指标的含义也需要重新校准。",
+      "cards": [
+        {
+          "authorKey": "x:thenanyu",
+          "sourceUrl": "https://x.com/thenanyu/status/2136891860962693282",
+          "en": {
+            "rewrite": [
+              "OpenAI builder Nan Yu argues that users should be told when they are talking to an AI agent. He is comfortable with AI support in many cases, but says disclosure should be mandatory because the same issue extends to reply bots and paid content subscriptions.",
+              "The point is not that agent-mediated communication is inherently bad. It is that the identity of the speaker changes the expectations around trust, accountability, and what a user is actually paying for."
+            ],
+            "original": [
+              "Very sensible regulation would be to disclose AI agents in user comms.\n\nI’m perfectly fine talking to AI support in most cases but it should be mandatory to be transparent about it.\n\nHas wide ranging implications for things like reply bots and uhh… paid content subscriptions"
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "OpenAI builder Nan Yu 认为，用户在和 AI agent 交流时，应该被明确告知这一点。他并不反对大多数 AI support，但认为透明披露应当成为硬性要求，因为同样的问题还会延伸到 reply bot 和付费内容订阅。",
+              "重点不是 agent 参与沟通本身有问题，而是说话者的身份会改变用户对信任、责任以及自己究竟在为什么付费的预期。"
+            ],
+            "original": [
+              "非常合理的监管方式，是要求在用户沟通中披露 AI agent。\n\n在大多数情况下，我完全可以接受和 AI support 对话，但透明披露应该是强制的。\n\n这对 reply bot、呃……付费内容订阅等事情都有广泛影响。"
+            ]
+          }
+        },
+        {
+          "authorKey": "x:nikunj",
+          "sourceUrl": "https://x.com/nikunj/status/2137027994065731837",
+          "en": {
+            "rewrite": [
+              "Investor Nikunj Kothari offers a compact field guide to startup metrics: lists are signals to VCs, benchmarks to frontier labs, GitHub stars to devtools startups, CARR to AI startups, and market maps to struggling startups. The joke works because the same label can mean very different things depending on who is evaluating it.",
+              "It is a useful reminder to ask what a metric is actually evidence of before treating it as proof of traction."
+            ],
+            "original": [
+              "Lists to a VC 🤝\nBenchmarks to a frontier lab 🤝\nGitHub stars to a devtools startup 🤝\nCARR to an AI startup 🤝\nMarket maps to a struggling startup 🤝\n\"Oversubscribed\" to a round that's still open\n\nWhat else?"
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "投资人 Nikunj Kothari 用一张很短的清单讲了 startup 指标的语境差异：list 对 VC 是信号，benchmark 对 frontier lab 是信号，GitHub stars 对 devtools startup 是信号，CARR 对 AI startup 是信号，而 market map 可能只是 struggling startup 的信号。这个玩笑之所以成立，是因为同一个词，放在不同评价者面前，含义完全不同。",
+              "它提醒我们，在把一个指标当成 traction 证据之前，先问一句：它到底证明了什么。"
+            ],
+            "original": [
+              "给 VC 的是 list 🤝\n给 frontier lab 的是 benchmark 🤝\n给 devtools startup 的是 GitHub stars 🤝\n给 AI startup 的是 CARR 🤝\n给 struggling startup 的是 market map 🤝\n给还在开放的融资轮说「超额认购」\n\n还有什么？"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
