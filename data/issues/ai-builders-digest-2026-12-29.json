@@ -1,0 +1,199 @@
+{
+  "title": "AI Builders Digest",
+  "subtitle": "Bilingual edition · 双语对照版",
+  "publishDate": "2026-12-29",
+  "editionName": "双语精选版",
+  "intro": {
+    "kicker": "编者导语 / Editor's Note",
+    "text": "今天的主线不是某个新模型，而是工具和基础设施正在重新塑形工作方式：一边是 Hacker News 这种老派单机架构依然扛住了每天 7000 万访问，另一边是 agent 团队已经开始每 3 到 6 个月重写自己的架构。值得留意的是，真正有用的判断往往很具体：什么该继续保留，什么该立刻删掉，以及工具到底有没有改变你的工作流。"
+  },
+  "archive": {
+    "title": "架构重写日报",
+    "desc": "从单机基础设施到 agent 工作流，今天的信号都指向同一件事：旧的复杂性正在被重新评估。"
+  },
+  "viewLabels": {
+    "rewrite": "速读",
+    "original": "原文"
+  },
+  "footerNote": "Source: Follow Builders curated daily digest. Rebuilt from the 2026-12-29 source feeds.",
+  "sections": [
+    {
+      "title": "Old Infrastructure, Still Working / 老基础设施仍然能打",
+      "desc": "最值得看的技术信号，有时不是新架构，而是一个足够简单、长期稳定的旧架构。",
+      "cards": [
+        {
+          "authorKey": "x:swyx",
+          "sourceUrl": "https://x.com/swyx/status/2137315027711643712",
+          "en": {
+            "rewrite": [
+              "Swyx highlights a useful counterexample to the idea that every serious workload needs a new distributed stack: Hacker News' single-box architecture has barely changed in a decade and now handles 70 million visits a day from both humans and agents.",
+              "The setup is almost aggressively unglamorous: a decade-old Intel Xeon, eight hardware threads, mirrored SSDs and mirrored magnetic disks for logs. The lesson is not that old hardware is always better; it is that simplicity can remain an advantage when the workload and operational needs are well understood."
+            ],
+            "original": [
+              "HN's single box architecture is completely unchanged in the last 10 years, now handling 70M visits/day from humans and agents.\n\nCPU: Intel(R) Xeon(R) CPU E5-2637 v4 @ 3.50GHz (3500.07-MHz K8-class CPU)\n\nFreeBSD/SMP: 2 package(s) x 4 core(s) x 2 hardware threads\n \nMirrored SSDs for data, mirrored magnetic for logs (UFS)"
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "Swyx 提供了一个很好的反例：不是所有重要工作负载都需要重新发明一套分布式技术栈。Hacker News 的 single-box 架构十年几乎没变，如今依然能承受每天 7000 万次来自人和 agent 的访问。",
+              "配置朴素得近乎刻意：十年前的 Intel Xeon、8 个硬件线程、镜像 SSD，再加上给日志用的镜像机械盘。重点不是老硬件永远更好，而是当工作负载和运维需求足够清楚时，简单本身就可以是一种优势。"
+            ],
+            "original": [
+              "HN 的单机架构过去 10 年完全没变，现在每天能处理来自人和 agent 的 7000 万次访问。\n\nCPU：Intel(R) Xeon(R) CPU E5-2637 v4 @ 3.50GHz（3500.07-MHz K8-class CPU）\n\nFreeBSD/SMP：2 个 package × 4 个 core × 2 个硬件线程\n\n数据用镜像 SSD，日志用镜像机械盘（UFS）"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Agents Keep Rewriting Their Own Stack / Agent 不断重写自己的栈",
+      "desc": "模型能力的变化速度，已经让很多 agent 团队无法把旧的脚手架当成长期资产。",
+      "cards": [
+        {
+          "authorKey": "x:levie",
+          "sourceUrl": "https://x.com/levie/status/2137398295471509893",
+          "en": {
+            "rewrite": [
+              "Box CEO Aaron Levie calls it the agent bitter lesson: the scaffolding built to make agents reliable has an unusually short half-life. Every three to six months, new model capabilities can make a carefully engineered constraint unnecessary, or even actively harmful.",
+              "The strategic implication is uncomfortable but practical. Agent teams should optimize for architectural flexibility and be willing to delete work that took quarters or years to build. The direction has flipped from restricting agents to do exactly one thing toward expanding what they can safely do."
+            ],
+            "original": [
+              "The agent bitter lesson is a very real thing. The half-life on the scaffolding you build to make your agents effective is nothing like anything we’ve seen in tech before. \n\nYour agent architecture is probably changing in very fundamental ways every 3-6 months because the latest capabilities of models obliterate the need for many of the crutches you put in place to make agents effective. \n\n2 years ago you spent most of your time constraining agents to do precisely what you wanted, successfully. But based on model progress today, right now the exact opposite is generally the goal. Dramatically expanding what an agent can do safely generally is the new project for most agent teams.\n\nThe best solution is to have a highly flexible architecture and absolutely no sentimentality around prior design choices. You need to drop things you’ve spent quarters or years building the second a model makes them unnecessary. Keeping them around will almost always hinder the performance of your agents."
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "Box CEO Aaron Levie 把它称作 agent 的「苦涩教训」：为了让 agent 可靠而搭的脚手架，半衰期短得不像过去任何一种技术。模型每隔 3 到 6 个月就会获得新能力，让你精心设计的限制条件变得多余，甚至开始拖后腿。",
+              "实际的战略含义有点刺耳，但很清楚：agent 团队要为架构的灵活性优化，并且愿意删掉那些花了几个月甚至几年搭出来的东西。方向已经从「限制 agent 只做指定动作」，转向「扩大它能安全完成的事情」。"
+            ],
+            "original": [
+              "agent 的苦涩教训是真实存在的。为了让 agent 有效而搭的脚手架，其半衰期和我们在技术领域见过的任何东西都不一样。\n\n你的 agent 架构可能每 3 到 6 个月就发生根本变化，因为模型最新能力会摧毁许多你为了让 agent 有效而搭的拐杖。\n\n两年前，你花大量时间限制 agent，让它准确成功地做你想做的事。但按照今天的模型进展，通常目标正好相反：让 agent 能安全完成的事情大幅扩张，才是大多数 agent 团队的新项目。\n\n最好的办法是保持架构高度灵活，不要对过去的设计选择产生感情。模型一旦让某些东西变得不必要，就应该立刻放下那些花了几季度甚至几年的建设成果。继续保留它们几乎总会损害性能。"
+            ]
+          }
+        },
+        {
+          "authorKey": "x:petergyang",
+          "sourceUrl": "https://x.com/petergyang/status/2137393998381953215",
+          "en": {
+            "rewrite": [
+              "Peter Yang draws a boundary around Claude Projects: it works well for coding apps and games because multiple features can move forward in parallel, but he does not find it as good for knowledge work where one thread needs sustained depth.",
+              "That distinction matters because a workspace that is excellent for parallel execution is not automatically excellent for thinking. The right tool may depend less on its feature list than on whether the task rewards breadth or concentration."
+            ],
+            "original": [
+              "Claude Projects is great for coding apps and games because it lets you work on multiple features at once. \n\nI’m not sure I like it for knowledge work though as I often want to go deep on an individual thread there."
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "Peter Yang 给 Claude Projects 划了一条很有用的边界：它很适合做 coding app 和游戏，因为可以同时推进多个 feature；但对知识工作，他不太确定，因为自己经常需要沿着一个 thread 持续深入。",
+              "这个区别很重要：擅长并行执行的 workspace，不代表也擅长思考。工具怎么选，可能不在于功能列表有多长，而在于当前任务更奖励广度，还是更奖励专注。"
+            ],
+            "original": [
+              "Claude Projects 很适合做 coding app 和游戏，因为它可以同时处理多个 feature。\n\n但我不确定自己喜不喜欢它做知识工作，因为我经常想在一个单独的 thread 上深入。"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "The Interface Is Moving Up a Layer / 交互层正在上移",
+      "desc": "工具不只是增加功能，它们正在改变 builder 进入工作流的入口。",
+      "cards": [
+        {
+          "authorKey": "x:zarazhangrui",
+          "sourceUrl": "https://x.com/zarazhangrui/status/2137347308090184089",
+          "en": {
+            "rewrite": [
+              "Zara Zhang is showing a small but telling shift in how builders present their work: she recorded a Japanese video introducing a cute and useful dashboard made with Muse. The point is not the adjective 'cute'; it is that a dashboard built with an AI tool has become something worth explaining, demonstrating and sharing as a finished artifact.",
+              "That is a modest signal, but it fits the broader movement in today's feed: the interface around building is becoming part of the product, not just a private developer detail."
+            ],
+            "original": [
+              "Museで作った、かわいくて便利なダッシュボードを紹介する動画を日本語で撮りました @zarazhangjp https://t.co/CAZZcLCi78"
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "Zara Zhang 展示了 builder 如何开始展示自己的工作：她用日语录了一条视频，介绍一个用 Muse 做出来的可爱又实用的 dashboard。重点不只是「可爱」，而是用 AI 工具做出的 dashboard 已经成为值得解释、演示、作为成品分享的东西。",
+              "这是一个不大的信号，但和今天 feed 的其他内容放在一起看很有意思：构建产品时的交互层，正在从开发者私下使用的细节，变成产品本身的一部分。"
+            ],
+            "original": [
+              "我用日语录了一条视频，介绍一个用 Muse 做出来的可爱又方便的 dashboard。@zarazhangjp https://t.co/CAZZcLCi78"
+            ]
+          }
+        },
+        {
+          "authorKey": "x:rauchg",
+          "sourceUrl": "https://x.com/rauchg/status/2137429404385182045",
+          "en": {
+            "rewrite": [
+              "Vercel CEO Guillermo Rauch says the company's 2027 product lineup includes both long-requested features and surprises. It is only a preview, not a feature announcement, but it signals that the next product cycle is already being framed around shipping a broader platform surface.",
+              "The useful takeaway is restraint: there is no need to invent what those products are. The real information in the post is that Vercel is setting expectations for a substantial 2027 roadmap and asking builders to stay tuned."
+            ],
+            "original": [
+              "Vercel’s 2027 product lineup is mouth-watering. Some things you’ve been longing for, some that will surprise you. Let’s ship ▲"
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "Vercel CEO Guillermo Rauch 透露，Vercel 的 2027 产品阵容里既有大家期待已久的东西，也有会让人意外的更新。这还不是具体功能公告，但至少说明下一轮产品周期已经围绕更完整的平台能力展开。",
+              "这里最值得保留的判断是克制：没有必要替他猜那些产品到底是什么。帖子真正给出的信息是，Vercel 正在为一个内容不少的 2027 roadmap 提前设定预期，并邀请 builder 等着看它落地。"
+            ],
+            "original": [
+              "Vercel 的 2027 产品阵容让人垂涎。既有你一直期待的东西，也有会让你惊讶的东西。让我们发货。▲"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Build Less Like the Past / 别把旧剧本搬进新技术",
+      "desc": "今天的几条短帖共同提醒：技术变了之后，产品定位和商业判断也不能原封不动。",
+      "cards": [
+        {
+          "authorKey": "x:petergyang",
+          "sourceUrl": "https://x.com/petergyang/status/2137339572547883505",
+          "en": {
+            "rewrite": [
+              "Peter Yang pushes back on the reflexive claim that AI cannot create anything good, calling out the denial he sees among gamers on Reddit. The post is blunt rather than analytical, but the underlying point is clear: judging new creative tools only by whether they resemble old production methods misses the thing that is changing.",
+              "It is a useful reminder to separate a tool's actual output from the identity politics around who is allowed to make it."
+            ],
+            "original": [
+              "Nothing makes me roll my eyes more than seeing all the gamers on Reddit say AI can't create anything good. How much of a luddite do you have to be to be so in denial."
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "Peter Yang 直接反驳了 Reddit 上一些玩家「AI 什么好东西都做不出来」的说法，认为这是一种拒绝承认现实的态度。帖子本身并不展开论证，但底层判断很清楚：如果只用旧的生产方式去衡量新的创作工具，就会错过真正发生变化的部分。",
+              "值得留下的提醒是，把工具实际能产出的东西，和「谁有资格做出它」的身份争论分开看。"
+            ],
+            "original": [
+              "最让我翻白眼的，就是看到 Reddit 上那些玩家说 AI 什么好东西都做不出来。得多么像个卢德分子，才能否认到这种程度。"
+            ]
+          }
+        },
+        {
+          "authorKey": "x:amasad",
+          "sourceUrl": "https://x.com/amasad/status/2137255081410220336",
+          "en": {
+            "rewrite": [
+              "Replit CEO Amjad Masad reacts to a linked post with one sharp description: 'a virtual H-1B body shop.' Because the quoted material is not included in the feed, the safe reading is limited: he is flagging a model that appears to turn remote or AI-mediated labor into a staffing operation.",
+              "The short post is more of a warning label than a full argument, which is exactly why it is worth keeping in the issue without pretending to know more than the source provides."
+            ],
+            "original": [
+              "Bro created a virtual H1-B body shop 😭 https://t.co/wKGpjnOzTQ"
+            ]
+          },
+          "cn": {
+            "rewrite": [
+              "Replit CEO Amjad Masad 用一句很尖锐的话回应了一条链接：「兄弟，你做了一个虚拟 H-1B 人力外包工厂。」由于 feed 没有包含他所引用的原文，能安全得出的判断只能到这里：他在给一种看起来把远程或 AI 中介劳动变成 staffing operation 的模式贴警示标签。",
+              "这条短帖更像警告，而不是完整论证。也正因为如此，值得保留它的信号，但不能假装我们从 feed 里知道更多。"
+            ],
+            "original": [
+              "兄弟，你做了一个虚拟 H-1B 人力外包工厂 😭 https://t.co/wKGpjnOzTQ"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
