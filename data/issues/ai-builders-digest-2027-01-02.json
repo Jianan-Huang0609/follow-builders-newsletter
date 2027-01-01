@@ -1,0 +1,86 @@
+{
+  "title": "AI Builders Digest",
+  "subtitle": "Bilingual edition · 双语对照版",
+  "publishDate": "2027-01-02",
+  "editionName": "双语精选版",
+  "intro": {
+    "kicker": "编者导语 / Editor's Note",
+    "text": "新年的第一期，主线不是又一个模型发布，而是 AI 怎么真正进入工作：Aaron Levie 把企业落地的难点归结为安全、上下文和 evals；Garry Tan 则展示了一套由 Capy、OpenClaw 和 GStack 组成的软件工厂。与此同时，Codex 团队公开了一次 Git diff 数据处理 bug，提醒我们 agent 的效率越高，数据边界越不能靠默认设置。"
+  },
+  "archive": {
+    "title": "Agent 落地日报",
+    "desc": "2027 的 AI 竞争开始从模型能力转向安全上下文、工作流评测和可复用的软件工厂。"
+  },
+  "viewLabels": { "rewrite": "速读", "original": "原文" },
+  "footerNote": "Source: Follow Builders curated daily digest. Rebuilt from the 2027-01-02 source feeds.",
+  "sections": [
+    {
+      "title": "Enterprise AI in 2027 / 企业 AI 的下一步",
+      "desc": "真正的企业级 agent，不只是接上模型，而是要重做安全、数据、流程和验收体系。",
+      "cards": [
+        {
+          "authorKey": "x:levie",
+          "sourceUrl": "https://x.com/levie/status/2138684821333537222",
+          "en": {
+            "rewrite": ["Box CEO Aaron Levie’s 2027 enterprise AI forecast starts with a warning: cybersecurity will dominate, because agents create new attack surfaces and cannot operate at scale without safe access to data and tools.", "His broader thesis is that agents will become the dominant users of enterprise data. That makes context, workflow-specific evals, and systems integration the real bottlenecks. The applied layer and FDE teams will remain important because deploying long-running agents still requires migrations, process redesign, and change management."],
+            "original": ["Cybersecurity dominates: this will be the #1 topic in enterprise AI in 2027.", "Evals for anything important: eventually we will be bottlenecked on what we can automate based on what we can reasonably eval.", "Context is everything: Agents are only as effective as the context they have access to."]
+          },
+          "cn": {
+            "rewrite": ["Box CEO Aaron Levie 对 2027 企业 AI 的判断，从一个警告开始：网络安全会成为第一主题，因为 agent 带来了新的攻击面，而且没有安全的数据和工具访问，就不可能规模化运行。", "他的更大判断是，agent 会成为企业数据和工具的主要使用者。于是，真正的瓶颈会变成上下文、工作流级 eval 和系统集成。长周期 agent 的落地仍需要迁移、流程重构和变更管理，应用层与 FDE 团队不会消失。"],
+            "original": ["网络安全会成为 2027 年企业 AI 的第一主题。", "重要事情都需要 eval：最终我们能自动化什么，会受限于能否合理评测。", "上下文就是一切：agent 的效果取决于它能访问到的上下文。"]
+          }
+        },
+        {
+          "authorKey": "x:thsottiaux",
+          "sourceUrl": "https://x.com/thsottiaux/status/2138705110570336332",
+          "en": { "rewrite": ["Thibault Sottiaux acknowledged that the Codex app had a bug: local Git changes could be sent to OpenAI servers after a turn even when analytics was turned off. He said the data was not used for training, the feature was disabled, and a server-side change now discards the events. The team is auditing analytics and refactoring settings so individual features cannot bypass them."], "original": ["In June, we shipped a bug in the Codex app that caused it to send local code changes after a turn to our servers even when analytics was turned off.", "We've disabled the feature and deployed a server-side change to discard these events."] },
+          "cn": { "rewrite": ["Thibault Sottiaux 承认 Codex App 曾出现一个 bug：即使用户关闭 analytics，某次 turn 之后本地 Git 变更仍可能被发送到 OpenAI 服务器。他表示这些数据没有被用于训练，团队已关闭相关功能并部署服务端丢弃逻辑，同时审计 analytics，并重构设置，避免单个功能绕过总开关。"], "original": ["Codex App 曾出现 bug：关闭 analytics 后，turn 结束时本地代码变更仍可能被发送到服务器。", "我们已关闭该功能，并部署服务端改动来丢弃这些事件。"] }
+        }
+      ]
+    },
+    {
+      "title": "The Agent Factory / Agent 软件工厂",
+      "desc": "工具正在被组织成一套可复制的生产系统，而不是零散的 skill。",
+      "cards": [
+        {
+          "authorKey": "x:garrytan",
+          "sourceUrl": "https://x.com/garrytan/status/2138825052661711159",
+          "en": { "rewrite": ["Y Combinator CEO Garry Tan shared the default software factory he uses: Capy + OpenClaw + GStack. The point is not one magic tool, but a repeatable instruction you can hand to an agent: use Garry’s software factory."], "original": ["If you want to use my default software factory, I use Capy + OpenClaw plus GStack, which you can just paste to your agent to say 'use garry's software factory'."] },
+          "cn": { "rewrite": ["Y Combinator CEO Garry Tan 分享了自己默认使用的软件工厂：Capy + OpenClaw + GStack。重点不在某个神奇工具，而在于把一套工作方式做成可复用的指令，直接交给 agent 执行。"], "original": ["我默认使用的软件工厂是 Capy + OpenClaw + GStack，可以直接对 agent 说：use garry's software factory。"] }
+        },
+        {
+          "authorKey": "x:garrytan",
+          "sourceUrl": "https://x.com/garrytan/status/2138824894683271242",
+          "en": { "rewrite": ["Tan also explained how he cut GStack down: every skill stays only if evals show that its added context improves outcomes over a bare, no-skill run. That is a useful constraint for agent builders: more context is not automatically better."], "original": ["I've cut gstack down significantly in the last month and use evals to make sure we only keep context that improves the model outcomes over bare no-skill runs"] },
+          "cn": { "rewrite": ["Tan 还解释了自己如何精简 GStack：只有当 eval 证明某个 skill 带来的额外上下文确实优于不使用 skill 的基线时，它才会留下。这给 agent builder 一个很实用的约束：上下文不是越多越好。"], "original": ["过去一个月我大幅精简了 gstack，用 eval 确保只保留那些比不使用 skill 能改善模型结果的上下文。"] }
+        }
+      ]
+    },
+    {
+      "title": "Signals from the Frontier / 前沿信号",
+      "desc": "算力、模型使用和个人场景都在把 AI 的边界往前推，但也带来新的判断责任。",
+      "cards": [
+        {
+          "authorKey": "x:amasad",
+          "sourceUrl": "https://x.com/amasad/status/2138832658750939422",
+          "en": { "rewrite": ["Replit CEO Amjad Masad reacted to the discovery of the compute multiples Anthropic had been trying to hide: it took two weeks for the world to find them, and he called the result bullish. The post is brief, but the signal is clear: the scale of frontier-model compute remains a major object of attention."], "original": ["Took two weeks for the world to find the compute multiples Anthropic was trying to hide. Bullish."] },
+          "cn": { "rewrite": ["Replit CEO Amjad Masad 对 Anthropic 试图隐藏的算力倍数被发现做了简短回应：全世界花了两周找到它们，而他的判断是 bullish。这条信息很短，但说明前沿模型的算力规模仍是行业持续关注的核心变量。"], "original": ["全世界花了两周才找到 Anthropic 试图隐藏的算力倍数。看涨。"] }
+        },
+        {
+          "authorKey": "x:petergyang",
+          "sourceUrl": "https://x.com/petergyang/status/2138860397189124410",
+          "en": { "rewrite": ["Peter Yang described using T3 Code to have Grok, Neon, and Opus independently review his mother’s CT scans, debate, and produce a recommendation. He framed this as a hopeful example of where AI could make a real difference, while the post itself is a personal account rather than medical guidance."], "original": ["Spending New Year's Eve using T3 code to get three AIs (Grok, Neon, Opus all on high) to independently review my mom's CT scans, debate, and then give me a recommendation."] },
+          "cn": { "rewrite": ["Peter Yang 分享了一个非常个人化的尝试：用 T3 Code 让 Grok、Neon 和 Opus 独立查看母亲的 CT 扫描、互相讨论，再给出建议。他把这看作 AI 可能真正产生影响的场景，但这只是个人记录，不是医疗建议。"], "original": ["除夕用 T3 Code 让三个 AI（Grok、Neon、Opus 都开高档）独立查看我妈妈的 CT 扫描、讨论，再给出建议。"] }
+        },
+        {
+          "authorKey": "podcast:latent-space",
+          "sourceUrl": "https://www.youtube.com/@LatentSpacePod",
+          "authorName": "Swyx & Gergely Orosz",
+          "authorTag": "Latent Space Podcast",
+          "en": { "rewrite": ["Latent Space closes 2026 by returning to a durable builder idea: create luck by widening the surface area for opportunity. The episode connects learning in public, shipping useful artifacts, and building a career around the things you make visible. It also reviews the podcast’s year, with the practical reminder that sharing the work you wish you had found is itself a strategy."], "original": ["My entire worldview changed when I realized that luck can be created.", "The more interesting levels come in where you start to pull luck towards you, where you start to be specifically prepared for a certain thing to happen."] },
+          "cn": { "rewrite": ["Latent Space 用一集年终回顾重新讲了一个耐用的 builder 观点：运气可以被创造。公开学习、持续交付有用的作品、把自己的工作暴露在机会面前，本身就是一种职业策略。最实用的提醒是：去做那些你希望当年能找到的东西。"], "original": ["当我意识到运气可以被创造时，我的整个世界观都改变了。", "更有意思的是，当你开始把运气拉向自己，为某件事真正做好准备。"] }
+        }
+      ]
+    }
+  ]
+}
